@@ -2,12 +2,17 @@ using UnityEngine;
 
 public class Raycast : MonoBehaviour
 {
-    Vector3 origin;
     public float distanciaMax = 10f;
     public bool canRaycast;
     public GameObject bola;
     public LayerMask layer;
     public GameObject objetoDetectado = null;
+
+    //Para el mortero
+    public bool canRaycastMortero;
+    public Camera cam;
+    public GameObject objetoDetectadoMortero;
+    public LayerMask mortero;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -35,6 +40,23 @@ public class Raycast : MonoBehaviour
         {
             bola.SetActive(false);
         }
-        
+        if (canRaycastMortero)
+        {
+            Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+
+            if (Physics.Raycast(ray, out RaycastHit hitMortero,
+                distanciaMax, mortero))
+            {
+                objetoDetectadoMortero = hitMortero.collider.gameObject;
+            }
+            else
+            {
+                objetoDetectadoMortero = null;
+            }
+        }
+        else
+        {
+            objetoDetectadoMortero = null;
+        }
     }
 }

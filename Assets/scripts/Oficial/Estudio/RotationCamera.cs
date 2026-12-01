@@ -17,11 +17,16 @@ public class RotationCamera : MonoBehaviour
     public bool miraMaqueta;
 
     public GameObject where;
-    public Vector3 positionMaqueta;
+    public Vector3 positionMaqueta = new Vector3(0.123000003f, 2.04999995f, -0.0469999984f);
     float speed = 3.0f;
 
     float newLimitMax = 90f;
     float newLimitMin = -50f;
+
+    public bool seeMortero = false;
+
+    public Transform whereCamera;
+
 
     //Creamos para usar el input system y cogemos de referencia la camara y su rotacion en x
     void Awake()
