@@ -43,12 +43,10 @@ public class MainMenu_UI : MonoBehaviour
 
     public void GoToMainMenu()
     {
-        mainMenu.SetActive(true);
         menuOpciones.SetActive(false);
         menuPausa.SetActive(false);
-        menuControles.SetActive(false);
-        HUD.SetActive(false);
-        libro.SetActive(false);
+        HUD.SetActive(true);
+        SceneManager.LoadScene("MainMenu");
     }
 
     public void GoToOptions()

@@ -3208,7 +3208,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 930591663539069587, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.01939161
+      value: 0.00069675007
       objectReference: {fileID: 0}
     - target: {fileID: 1629640875071015123, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
       propertyPath: m_Camera
@@ -3228,15 +3228,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3346554094325056709, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3346554094325056709, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0.9999983
+      objectReference: {fileID: 0}
+    - target: {fileID: 4009172406170329270, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5835241469506371970, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
       propertyPath: m_HorizontalScrollbar
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8811784250098545548, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8811784250098545548, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8811784250098545548, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -17
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
