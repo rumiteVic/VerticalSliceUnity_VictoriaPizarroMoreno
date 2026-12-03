@@ -7,6 +7,7 @@ TagManager:
   - Maqueta
   - Pocion
   - Mortero
+  - ColisionMortero
   layers:
   - Default
   - TransparentFX

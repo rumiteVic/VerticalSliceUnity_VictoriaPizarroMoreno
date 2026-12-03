@@ -15,3 +15,5 @@ MonoBehaviour:
   itemName: RaizTriturada
   description: "Polvo de una ra\xEDz"
   icon: {fileID: 21300000, guid: fa24e48f64c163e45b20e766cb277713, type: 3}
+  prefab: {fileID: 2361199489857987575, guid: adb310506c3a2b84493bb322ed0bb702, type: 3}
+  morteroResult: {fileID: 0}

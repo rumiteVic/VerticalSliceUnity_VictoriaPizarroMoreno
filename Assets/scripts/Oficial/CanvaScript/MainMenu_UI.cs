@@ -140,4 +140,14 @@ public class MainMenu_UI : MonoBehaviour
             isLibroAbierto = true;
         }
     }
+
+    public void CerrarTodo()
+    {
+        mainMenu.SetActive(false);
+        menuOpciones.SetActive(false);
+        menuPausa.SetActive(false);
+        menuControles.SetActive(false);
+        HUD.SetActive(false);
+        libro.SetActive(false);
+    }
 }

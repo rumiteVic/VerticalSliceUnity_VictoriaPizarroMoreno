@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -9,9 +8,6 @@ public class Mortero : MonoBehaviour
     public GameObject panelMortero;
     public Transform listaIngredientes;
     public GameObject botonIngredientePrefab;
-
-    [Header("Acciones")]
-    public GameObject panelAccionesMortero;
 
     [Header("Mortero fisico")]
     public Transform puntoObjeto;
@@ -26,13 +22,15 @@ public class Mortero : MonoBehaviour
 
 
     public BoxCollider caja;
+
+    public MainMenu_UI menu;
+
     private void Start()
     {
         caja = GetComponent<BoxCollider>();
         inventario = Inventario.InstanceInventario;
 
         panelMortero.SetActive(false);
-        panelAccionesMortero.SetActive(false);
     }
 
 
@@ -40,8 +38,7 @@ public class Mortero : MonoBehaviour
     public void AbrirMenu()
     {
         panelMortero.SetActive(true);
-
-        panelAccionesMortero.SetActive(false);
+        menu.CerrarTodo();
 
         objetoSeleccionado = null;
 
@@ -104,8 +101,6 @@ public class Mortero : MonoBehaviour
 
         textoContenido.text = objetoEnMortero.itemName;
 
-        objetoSeleccionado = null;
-
         ActualizarLista();
     }
 
@@ -118,7 +113,6 @@ public class Mortero : MonoBehaviour
 
         panelMortero.SetActive(true);
 
-        panelAccionesMortero.SetActive(true);
     }
 
 
@@ -137,7 +131,6 @@ public class Mortero : MonoBehaviour
 
         textoContenido.text = "Vacío";
 
-        panelAccionesMortero.SetActive(false);
 
         ActualizarLista();
     }
@@ -147,8 +140,29 @@ public class Mortero : MonoBehaviour
     public void CerrarMenu()
     {
         panelMortero.SetActive(false);
-        panelAccionesMortero.SetActive(false);
         objetoSeleccionado = null;
+        menu.ReturnToGame();
+    }
+
+    public void TransformIngrediente()
+    {
+        if (objetoEnMortero == null) return;
+
+        ItemGeneral resultado = objetoEnMortero.morteroResult;
+        if(resultado == null)
+        {
+            Debug.Log("Nope");
+            return;
+        }
+
+        if(objetoVisual != null)
+        {
+            Destroy(objetoVisual);
+        }
+
+        objetoEnMortero = resultado;
+        objetoVisual = Instantiate(objetoEnMortero.prefab, puntoObjeto.position, puntoObjeto.rotation, puntoObjeto);
+        textoContenido.text = objetoEnMortero.itemName;
     }
 
     public void OnTriggerEnter(Collider other)

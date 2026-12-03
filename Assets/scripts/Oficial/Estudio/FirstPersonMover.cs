@@ -37,6 +37,7 @@ public class FirstPersonMover : MonoBehaviour
     public bool usandoMortero = false;
     public Transform maza;
     public BoxCollider zonaMovimientoMaza;
+    public Mortero mortero;
 
     private bool agarrandoMaza = false;
     public float margenMaza = 0.05f;
@@ -91,6 +92,7 @@ public class FirstPersonMover : MonoBehaviour
             else if (canMortero)
             {
                 rotCam.IrA(NewRotationCamera.WhereMiro.Mortero);
+                mortero.AbrirMenu();
                 cast.canRaycastMortero = true;
                 Cursor.visible = cast.canRaycastMortero;
                 Cursor.lockState = cast.canRaycastMortero ? CursorLockMode.None : CursorLockMode.Locked;
@@ -117,6 +119,7 @@ public class FirstPersonMover : MonoBehaviour
         // ---- Sin movimiento salvo en vista normal (incluye la transición) ----
         if (rotCam.vista != NewRotationCamera.WhereMiro.Ojos && !isWatching && !cast.canRaycastMortero)
         {
+            mortero.CerrarMenu();
             move = Vector2.zero;
             return;
         }

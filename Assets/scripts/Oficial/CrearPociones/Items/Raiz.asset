@@ -16,3 +16,4 @@ MonoBehaviour:
   description: Es una raiz de un arbol
   icon: {fileID: 21300000, guid: 5d32fc587b91c2a429f914a6cb2bc801, type: 3}
   prefab: {fileID: 4071782700237138357, guid: 31980dd7cf4110e4392eedaf0b70486e, type: 3}
+  morteroResult: {fileID: 11400000, guid: 10f20f41898d58549ae1994fce584763, type: 2}
