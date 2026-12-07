@@ -3,6 +3,7 @@ using UnityEngine;
 public class FirstPersonMover : MonoBehaviour
 {
     private InputSystem_Actions input;
+
     public float speed = 3f;
     public Rigidbody rb;
 
@@ -14,55 +15,104 @@ public class FirstPersonMover : MonoBehaviour
     public float distance;
 
     Vector2 move;
+
     public Raycast cast;
     public NewRotationCamera rotCam;
 
-    //For maqueta
+    // ==================================
+    // MAQUETA
+    // ==================================
+
     bool canF = false;
     bool isWatching = false;
-    bool hasPocion = true;
+    bool hasPocion = false;
 
-    //For pocion
-    public PocionObjeto pocion; //Pocion actual en uso
-    public Pociones datosPocion1; //Pocion en mano 1
-    public Pociones datosPocion2; //Pocion en mano 2
+    // ==================================
+    // POCIONES
+    // ==================================
 
-    private int usosPocion1 = 0;
-    private int usosPocion2 = 0;
+    public InventarioPociones inventarioPociones;
+
+    public PocionObjeto pocion;
 
     public Transform whereMano;
 
-    //Mortero
+    // 1 o 2: botella seleccionada
+    private int pocionSeleccionada = 1;
+
+    // ==================================
+    // MORTERO
+    // ==================================
+
     bool canMortero = false;
+
     public bool usandoMortero = false;
+
     public Transform maza;
     public BoxCollider zonaMovimientoMaza;
     public Mortero mortero;
 
     private bool agarrandoMaza = false;
+
     public float margenMaza = 0.05f;
-    //Se dibujan 2 esferas, la segunda detectará si hay suelo o no
-    private void OnDrawGizmos()
+
+    public MainMenu_UI menu;
+
+    public Transform spawnPoint;
+
+    // ==================================
+    // INICIALIZACION
+    // ==================================
+
+    private void Start()
     {
-        //Inicial
-        Gizmos.DrawWireSphere(transform.position + offset, radius);
-
-        //Final
-        Gizmos.DrawWireSphere((transform.position + offset) + Vector3.down * distance, radius);
-    }
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        Cursor.visible = false;
         input = new InputSystem_Actions();
         input.Player.Enable();
         rb = GetComponent<Rigidbody>();
+        transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
         canF = false;
         isWatching = false;
-        hasPocion = true;
+        hasPocion = false;
+        Cursor.visible = true;
+
+        // Nos suscribimos para que la botella de la mano se actualice sola.
+        if (inventarioPociones != null)
+        {
+            inventarioPociones.OnJugadorCambiado += ActualizarPocionEquipada;
+        }
+
+        // Equipamos inicialmente la poción del hueco 1.
+        PocionEnUso(1);
     }
+
+
+    private void OnDestroy()
+    {
+        if (inventarioPociones != null)
+        {
+            inventarioPociones.OnJugadorCambiado -= ActualizarPocionEquipada;
+        }
+    }
+
+
+    // ==================================
+    // GIZMOS
+    // ==================================
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(transform.position + offset, radius);
+
+        Gizmos.DrawWireSphere(
+            (transform.position + offset) + Vector3.down * distance,
+            radius
+        );
+    }
+
+
+    // ==================================
+    // FISICAS
+    // ==================================
 
     void FixedUpdate()
     {
@@ -82,184 +132,382 @@ public class FirstPersonMover : MonoBehaviour
             grounded = false;
         }
     }
-    // Update is called once per frame
-    void Update()
+
+
+    // ==================================
+    // UPDATE
+    // ==================================
+
+    private void Update()
     {
-        // ---- F: entrar o salir ----
-        if (rotCam.vista != NewRotationCamera.WhereMiro.Transicion && input.Player.Interact.WasPressedThisFrame())
+        if (inventarioPociones == null)
+            return;
+
+        // ----------------------------------
+        // INTERACTUAR
+        // ----------------------------------
+
+        if (rotCam.vista != NewRotationCamera.WhereMiro.Transicion &&
+            input.Player.Interact.WasPressedThisFrame())
         {
-            if (rotCam.vista != NewRotationCamera.WhereMiro.Ojos) rotCam.IrA(NewRotationCamera.WhereMiro.Ojos);
+            if (rotCam.vista != NewRotationCamera.WhereMiro.Ojos)
+            {
+                // Salimos de la vista actual.
+                rotCam.IrA(NewRotationCamera.WhereMiro.Ojos);
+
+                cast.canRaycast = false;
+                isWatching = false;
+
+                rb.constraints &= ~RigidbodyConstraints.FreezeRotationY;
+
+                if (usandoMortero)
+                {
+                    usandoMortero = false;
+                    cast.canRaycastMortero = false;
+
+                    agarrandoMaza = false;
+
+                    if (mortero != null)
+                        mortero.CerrarMenu();
+                }
+            }
             else if (canMortero)
             {
                 rotCam.IrA(NewRotationCamera.WhereMiro.Mortero);
-                mortero.AbrirMenu();
-                cast.canRaycastMortero = true;
-                Cursor.visible = cast.canRaycastMortero;
-                Cursor.lockState = cast.canRaycastMortero ? CursorLockMode.None : CursorLockMode.Locked;
-                if (!cast.canRaycastMortero) agarrandoMaza = false;
-            }
 
+                usandoMortero = true;
+
+                if (mortero != null)
+                    mortero.AbrirMenu();
+
+                cast.canRaycastMortero = true;
+
+            }
             else if (canF)
             {
                 rb.constraints |= RigidbodyConstraints.FreezeRotationY;
-                rotCam.IrA(NewRotationCamera.WhereMiro.Maqueta);
-                isWatching = true;
-                cast.canRaycast = hasPocion;
-            }
-            if (rotCam.vista != NewRotationCamera.WhereMiro.Transicion && rotCam.vista != NewRotationCamera.WhereMiro.Ojos && input.Player.Interact.WasPressedThisFrame())
-            {
-                rotCam.IrA(NewRotationCamera.WhereMiro.Ojos);
-                cast.canRaycast = false;
-                isWatching = false;
-                rb.constraints &= ~RigidbodyConstraints.FreezeRotationY;
-            }
 
+                rotCam.IrA(NewRotationCamera.WhereMiro.Maqueta);
+
+                isWatching = true;
+
+                cast.canRaycast = TienePocionEquipada();
+            }
         }
 
-        // ---- Sin movimiento salvo en vista normal (incluye la transición) ----
-        if (rotCam.vista != NewRotationCamera.WhereMiro.Ojos && !isWatching && !cast.canRaycastMortero)
+
+        // ----------------------------------
+        // CAMBIAR POCIONES CON 1 Y 2
+        // ----------------------------------
+
+        if (input.Player.Pocion1.WasPressedThisFrame())
         {
-            mortero.CerrarMenu();
+            PocionEnUso(1);
+        }
+
+        if (input.Player.Pocion2.WasPressedThisFrame())
+        {
+            PocionEnUso(2);
+        }
+
+
+        // ----------------------------------
+        // MOVIMIENTO
+        // ----------------------------------
+
+        if (rotCam.vista != NewRotationCamera.WhereMiro.Ojos &&
+            !isWatching &&
+            !cast.canRaycastMortero)
+        {
             move = Vector2.zero;
             return;
         }
+
         move = rotCam.vista == NewRotationCamera.WhereMiro.Ojos
             ? input.Player.Move.ReadValue<Vector2>()
             : Vector2.zero;
 
-        // ---- Lanzar poción en la maqueta ----
-        if (input.Player.Attack.WasPressedThisFrame() && hasPocion && isWatching)
+
+        // ----------------------------------
+        // LANZAR GOTA EN LA MAQUETA
+        // ----------------------------------
+
+        if (input.Player.Attack.WasPressedThisFrame() &&
+            hasPocion &&
+            isWatching)
         {
-            if (cast.objetoDetectado && pocion != null)
+            if (cast.objetoDetectado &&
+                cast.bola != null &&
+                pocion != null)
             {
-                Vector3 bolaPosition = new Vector3(cast.bola.transform.position.x, cast.bola.transform.position.y + 3f, cast.bola.transform.position.z);
-                Instantiate(pocion.datosPocion.prefab, bolaPosition, transform.rotation);
-                pocion.QuitarUsos();
+                Pociones datos =
+                    inventarioPociones.ObtenerPocion(pocionSeleccionada - 1);
 
-                if (pocion.datosPocion == datosPocion1) usosPocion1 = pocion.usosRestantes;
-                else if (pocion.datosPocion == datosPocion2) usosPocion2 = pocion.usosRestantes;
-
-                if (pocion.usosRestantes <= 0)
+                if (datos != null && datos.prefab != null)
                 {
-                    Destroy(pocion.gameObject);
-                    pocion = null;
-                    hasPocion = false;
+                    Vector3 puntoGota = new Vector3(
+                        cast.bola.transform.position.x,
+                        cast.bola.transform.position.y + 3f,
+                        cast.bola.transform.position.z
+                    );
+
+                    // Creamos la gota.
+                    Instantiate(
+                        datos.prefab,
+                        puntoGota,
+                        transform.rotation
+                    );
+
+                    // Descontamos un uso del inventario.
+                    inventarioPociones.GastarUso(pocionSeleccionada - 1);
                 }
             }
         }
 
-        // ---- Maza ----
-        if (cast.canRaycastMortero && input.Player.Attack.WasPressedThisFrame())
-        {
-            if (agarrandoMaza) agarrandoMaza = false;
-            else if (cast.objetoDetectadoMortero != null && cast.objetoDetectadoMortero.transform == maza)
-                agarrandoMaza = true;
-        }
-        if (cast.canRaycastMortero && agarrandoMaza) MoverMaza();
 
-        if (input.Player.Pocion1.WasPressedThisFrame()) PocionEnUso(1);
-        if (input.Player.Pocion2.WasPressedThisFrame()) PocionEnUso(2);
+        // ----------------------------------
+        // MAZA DEL MORTERO
+        // ----------------------------------
+
+        if (cast.canRaycastMortero &&
+            input.Player.Attack.WasPressedThisFrame())
+        {
+            if (agarrandoMaza)
+            {
+                agarrandoMaza = false;
+            }
+            else if (cast.objetoDetectadoMortero != null &&
+                     cast.objetoDetectadoMortero.transform == maza)
+            {
+                agarrandoMaza = true;
+            }
+        }
+
+        if (cast.canRaycastMortero && agarrandoMaza)
+        {
+            MoverMaza();
+        }
     }
+
+
+    // ==================================
+    // EQUIPAR POCIONES
+    // ==================================
+
+    public void PocionEnUso(int cual)
+    {
+        if (cual < 1 || cual > 2)
+            return;
+
+        pocionSeleccionada = cual;
+
+        ActualizarPocionEquipada(true);
+    }
+
+
+    // Actualiza la botella visible según el inventario.
+    private void ActualizarPocionEquipada()
+    {
+        ActualizarPocionEquipada(false);
+    }
+
+
+    private void ActualizarPocionEquipada(bool forzarCambio)
+    {
+        if (inventarioPociones == null)
+            return;
+
+        int indice = pocionSeleccionada - 1;
+
+        Pociones datos = inventarioPociones.ObtenerPocion(indice);
+        int usos = inventarioPociones.ObtenerUsos(indice);
+
+        // Si el hueco está vacío, eliminamos la botella.
+        if (datos == null || usos <= 0)
+        {
+            EliminarBotella();
+
+            hasPocion = false;
+            cast.canRaycast = false;
+
+            return;
+        }
+
+        // Si ya tenemos esa botella, solo actualizamos sus usos.
+        // Así no destruimos y creamos otra en cada disparo.
+        if (!forzarCambio &&
+            pocion != null &&
+            pocion.datosPocion == datos)
+        {
+            pocion.usosRestantes = usos;
+
+            hasPocion = true;
+            cast.canRaycast = isWatching;
+
+            return;
+        }
+
+        // Eliminamos cualquier botella anterior.
+        EliminarBotella();
+
+        if (datos.prefabBotella == null)
+        {
+            hasPocion = false;
+            cast.canRaycast = false;
+
+            Debug.LogError(
+                "La poción " + datos.nombre +
+                " no tiene asignado prefabBotella."
+            );
+
+            return;
+        }
+
+        // Creamos la nueva botella en la mano.
+        GameObject objetoBotella = Instantiate(
+            datos.prefabBotella,
+            whereMano.position,
+            whereMano.rotation,
+            whereMano
+        );
+
+        pocion = objetoBotella.GetComponent<PocionObjeto>();
+
+        if (pocion == null)
+        {
+            Debug.LogError(
+                "El prefab de botella necesita PocionObjeto."
+            );
+
+            Destroy(objetoBotella);
+
+            hasPocion = false;
+            cast.canRaycast = false;
+
+            return;
+        }
+
+        pocion.datosPocion = datos;
+        pocion.usosRestantes = usos;
+
+        hasPocion = true;
+        cast.canRaycast = isWatching;
+    }
+
+
+    private void EliminarBotella()
+    {
+        if (pocion != null)
+        {
+            Destroy(pocion.gameObject);
+            pocion = null;
+        }
+    }
+
+
+    private bool TienePocionEquipada()
+    {
+        if (inventarioPociones == null)
+            return false;
+
+        return inventarioPociones.ObtenerPocion(
+            pocionSeleccionada - 1
+        ) != null;
+    }
+
+
+    // ==================================
+    // RECOGER UNA POCION
+    // ==================================
+
+    public bool CanCogerPocionYObtenerPocion(Pociones nuevaPocion)
+    {
+        if (nuevaPocion == null ||
+            inventarioPociones == null)
+            return false;
+
+        // Comprobamos qué hueco está libre.
+        int huecoLibre = -1;
+
+        for (int i = 0; i < 2; i++)
+        {
+            if (inventarioPociones.ObtenerPocion(i) == null)
+            {
+                huecoLibre = i;
+                break;
+            }
+        }
+
+        // Si no hay huecos, no recogemos la poción.
+        if (huecoLibre == -1)
+            return false;
+
+        if (!inventarioPociones.AddPocionJugador(nuevaPocion))
+            return false;
+
+        // Equipamos la poción recién recogida.
+        PocionEnUso(huecoLibre + 1);
+
+        return true;
+    }
+
+
+    // ==================================
+    // TRIGGERS
+    // ==================================
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("Maqueta"))
         {
             canF = true;
+            menu.MostrarEfe();
         }
+
         if (other.gameObject.CompareTag("Mortero"))
         {
             canMortero = true;
+            menu.MostrarEfe();
         }
     }
+
+
     private void OnTriggerExit(Collider other)
     {
         if (other.gameObject.CompareTag("Maqueta"))
         {
             canF = false;
+            menu.OcultarEfe();
         }
+
         if (other.gameObject.CompareTag("Mortero"))
         {
+            canMortero = false;
+            menu.OcultarEfe();
             if (usandoMortero)
             {
                 cast.canRaycastMortero = false;
-                Cursor.visible = false;
-                Cursor.lockState = CursorLockMode.None;
-                canMortero = false;
+
+                agarrandoMaza = false;
                 usandoMortero = false;
+
+                if (mortero != null)
+                    mortero.CerrarMenu();
             }
         }
     }
-    public void PocionEnUso(int cual)
-    {
-        Pociones datos;
-        int usos = 0;
-        switch (cual)
-        {
-            case 1:
-                datos = datosPocion1;
-                usos = usosPocion1;
-                break;
-            case 2:
-                datos = datosPocion2;
-                usos = usosPocion2;
-                break;
-            default:
-                datos = null;
-                usos = 0;
-                break;
-        }
-        if (pocion != null)
-        {
-            Destroy(pocion.gameObject);
-            pocion = null;
-        }
-        if (datos == null || datos.prefabBotella == null || usos <= 0)
-        {
-            hasPocion = false;
-            cast.canRaycast = false;
-            return;
-        }
-        
-        GameObject objPocion = Instantiate(datos.prefabBotella, whereMano.position, whereMano.rotation, whereMano);
-        pocion = objPocion.GetComponent<PocionObjeto>();
-        pocion.datosPocion = datos;
-        pocion.usosRestantes = usos;
-        hasPocion = true;
-        if (isWatching) cast.canRaycast = true;
-    }
-
-    public bool CanCogerPocionYObtenerPocion(Pociones nuevaPocion)
-    {
-        if(nuevaPocion == null) return false;
-
-        if (usosPocion1 <= 0)
-        {
-            datosPocion1 = nuevaPocion;
-            usosPocion1 = nuevaPocion.usosTotales;
-            PocionEnUso(1);
-            return true;
-        }
-
-        if (usosPocion2 <= 0)
-        {
-            datosPocion2 = nuevaPocion;
-            usosPocion2 = nuevaPocion.usosTotales;
-            PocionEnUso(2);
-            return true;
-        }
-
-        return false;
-    }
 
 
+
+    // ==================================
+    // MOVER MAZA
+    // ==================================
 
     private void MoverMaza()
     {
         if (!agarrandoMaza)
             return;
 
-        // Plano vertical de movimiento de la maza
         Plane plano = new Plane(
             zonaMovimientoMaza.transform.forward,
             maza.position
@@ -277,21 +525,18 @@ public class FirstPersonMover : MonoBehaviour
             Vector3 centro = zonaMovimientoMaza.center;
             Vector3 mitad = zonaMovimientoMaza.size / 2f;
 
-            // Izquierda y derecha: X
             posicionLocal.x = Mathf.Clamp(
                 posicionLocal.x,
                 centro.x - mitad.x + margenMaza,
                 centro.x + mitad.x - margenMaza
             );
 
-            // Arriba y abajo: Y
             posicionLocal.y = Mathf.Clamp(
                 posicionLocal.y,
                 centro.y - mitad.y + margenMaza,
                 centro.y + mitad.y - margenMaza
             );
 
-            // Conservamos la profundidad: Z
             Vector3 actualLocal =
                 zonaMovimientoMaza.transform.InverseTransformPoint(maza.position);
 
@@ -301,5 +546,4 @@ public class FirstPersonMover : MonoBehaviour
                 zonaMovimientoMaza.transform.TransformPoint(posicionLocal);
         }
     }
-
 }

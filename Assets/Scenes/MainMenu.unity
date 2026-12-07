@@ -3242,6 +3242,10 @@ PrefabInstance:
       propertyPath: m_HorizontalScrollbar
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8524149269345707818, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8811784250098545548, guid: 47ad4201d63477d4caba07f4384240bb, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1

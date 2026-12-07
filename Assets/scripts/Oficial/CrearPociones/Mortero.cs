@@ -1,13 +1,9 @@
+
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
 public class Mortero : MonoBehaviour
 {
-    [Header("Menu")]
-    public GameObject panelMortero;
-    public Transform listaIngredientes;
-    public GameObject botonIngredientePrefab;
 
     [Header("Mortero fisico")]
     public Transform puntoObjeto;
@@ -15,82 +11,44 @@ public class Mortero : MonoBehaviour
 
     private Inventario inventario;
 
-    private ItemGeneral objetoSeleccionado;
     private ItemGeneral objetoEnMortero;
 
     private GameObject objetoVisual;
-
 
     public BoxCollider caja;
 
     public MainMenu_UI menu;
 
+    public FirstPersonMover player;
     private void Start()
     {
         caja = GetComponent<BoxCollider>();
+
         inventario = Inventario.InstanceInventario;
-
-        panelMortero.SetActive(false);
     }
-
 
     // ABRIR MENU
     public void AbrirMenu()
     {
-        panelMortero.SetActive(true);
-        menu.CerrarTodo();
+        if (inventario == null)
+            inventario = Inventario.InstanceInventario;
 
-        objetoSeleccionado = null;
-
-        ActualizarLista();
-    }
-
-
-    // ACTUALIZAR INVENTARIO VISUAL
-    public void ActualizarLista()
-    {
-        foreach (Transform hijo in listaIngredientes)
-        {
-            Destroy(hijo.gameObject);
-        }
-
-        foreach (Inventario.SlotInventario slot in inventario.ObtenerIngredientes())
-        {
-            ItemGeneral item = slot.objeto;
-
-            GameObject boton = Instantiate(
-                botonIngredientePrefab,
-                listaIngredientes
-            );
-            MostrarDescripcion descripcion = boton.GetComponent<MostrarDescripcion>();
-
-            descripcion.Configurar(item, slot.cantidad);
-
-
-
-            Button botonUI = boton.GetComponent<Button>();
-
-            botonUI.onClick.AddListener(() =>
-            {
-                objetoSeleccionado = item; 
-                AñadirAlMortero();
-            });
-        }
+        inventario.ActivarSeleccionMortero(AñadirAlMortero);
+        menu.AbrirMortero();
+        menu.OcultarEfe();
     }
 
     // AÑADIR INGREDIENTE AL MORTERO
-    public void AñadirAlMortero()
+    public void AñadirAlMortero(ItemGeneral item)
     {
-        if (objetoEnMortero != null || objetoSeleccionado == null)
-            return;
+        if (objetoEnMortero != null || item == null) return;
 
-        if (objetoSeleccionado.prefab == null)
-            return;
+        if (item.prefab == null) return;
 
-        if (!inventario.RemoveItem(objetoSeleccionado, 1))
-            return;
+        // Quitar una unidad del inventario del jugador.
+        if (!inventario.RemoveItem(item, 1)) return;
 
-        objetoEnMortero = objetoSeleccionado;
+        objetoEnMortero = item;
 
         objetoVisual = Instantiate(
             objetoEnMortero.prefab,
@@ -100,89 +58,67 @@ public class Mortero : MonoBehaviour
         );
 
         textoContenido.text = objetoEnMortero.itemName;
-
-        ActualizarLista();
     }
-
-
-    // MOSTRAR OPCION DE QUITAR
-    public void MostrarOpcionQuitar()
-    {
-        if (objetoEnMortero == null)
-            return;
-
-        panelMortero.SetActive(true);
-
-    }
-
-
+    
     // RETIRAR INGREDIENTE
     public void QuitarDelMortero()
     {
-        if (objetoEnMortero == null)
+        if (objetoEnMortero == null) return;
+
+        // Comprobar que puede volver al jugador.
+        if (!inventario.PuedeAnadir(objetoEnMortero))
+        {
+            Debug.Log("No hay espacio para este tipo de ingrediente.");
             return;
+        }
 
-        inventario.AddItem(objetoEnMortero, 1);
+        // Devolver al inventario del jugador.
+        if (!inventario.AddItem(objetoEnMortero, 1)) return;
 
-        Destroy(objetoVisual);
+        if (objetoVisual != null)
+            Destroy(objetoVisual);
 
         objetoVisual = null;
         objetoEnMortero = null;
 
         textoContenido.text = "Vacío";
-
-
-        ActualizarLista();
     }
-
 
     // CERRAR MENU
     public void CerrarMenu()
     {
-        panelMortero.SetActive(false);
-        objetoSeleccionado = null;
-        menu.ReturnToGame();
+
+        if (inventario != null)
+            inventario.DesactivarSeleccionMortero();
+
+        if (menu != null)
+            menu.CerrarTodoInventario();
     }
 
+    // TRANSFORMAR INGREDIENTE
     public void TransformIngrediente()
     {
         if (objetoEnMortero == null) return;
 
         ItemGeneral resultado = objetoEnMortero.morteroResult;
-        if(resultado == null)
+
+        if (resultado == null || resultado.prefab == null)
         {
-            Debug.Log("Nope");
+            Debug.Log("No hay resultado válido de transformación.");
             return;
         }
 
-        if(objetoVisual != null)
-        {
-            Destroy(objetoVisual);
-        }
+        if (objetoVisual != null) Destroy(objetoVisual);
 
         objetoEnMortero = resultado;
-        objetoVisual = Instantiate(objetoEnMortero.prefab, puntoObjeto.position, puntoObjeto.rotation, puntoObjeto);
-        textoContenido.text = objetoEnMortero.itemName;
-    }
 
-    public void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player")){
-            FirstPersonMover player = other.GetComponent<FirstPersonMover>();
-            if (player != null)
-            {
-                if (player.usandoMortero)
-                {
-                    AbrirMenu();
-                }
-            }
-        }
-    }
-    public void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            CerrarMenu();
-        }
+        objetoVisual = Instantiate(
+            objetoEnMortero.prefab,
+            puntoObjeto.position,
+            puntoObjeto.rotation,
+            puntoObjeto
+        );
+
+        textoContenido.text = objetoEnMortero.itemName;
     }
 }

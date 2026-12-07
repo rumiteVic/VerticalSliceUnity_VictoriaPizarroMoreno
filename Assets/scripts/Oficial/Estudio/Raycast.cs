@@ -44,8 +44,7 @@ public class Raycast : MonoBehaviour
         {
             Ray ray = cam.ScreenPointToRay(Input.mousePosition);
 
-            if (Physics.Raycast(ray, out RaycastHit hitMortero,
-                distanciaMax, mortero))
+            if (Physics.Raycast(ray, out RaycastHit hitMortero, distanciaMax, mortero))
             {
                 objetoDetectadoMortero = hitMortero.collider.gameObject;
             }

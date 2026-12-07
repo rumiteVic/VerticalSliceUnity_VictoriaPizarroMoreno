@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -8,7 +9,7 @@ public class Pociones : ScriptableObject
     public string nombre;
     public GameObject prefab;
     public GameObject prefabBotella;
-
+    public Sprite icono;
 
     public string description;
 

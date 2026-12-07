@@ -24,11 +24,14 @@ public class CharacterMover : MonoBehaviour
     Quaternion velocityRotation;
     Vector3 lastPos;
     Quaternion lastRot;
+
+    public Transform spawnPoint;
     // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         gd = GetComponent<GroundDetector>();
+        transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
         gd.groundedUp.AddListener(DroppedOff);
         input = new InputSystem_Actions();
         input.Enable();

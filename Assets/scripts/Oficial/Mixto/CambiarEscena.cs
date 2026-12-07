@@ -4,6 +4,7 @@ public class CambiarEscena : MonoBehaviour
 {
     BoxCollider box;
     public bool isEstudio;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

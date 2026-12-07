@@ -3,6 +3,8 @@ using System.Collections;
 using UnityEngine.InputSystem;
 public class NewRotationCamera : MonoBehaviour
 {
+    float limitMax = 60f;
+    float limitMin = -70f;
     public Camera cam;
     private InputSystem_Actions input;
     public GameObject pivot;
@@ -19,6 +21,7 @@ public class NewRotationCamera : MonoBehaviour
         Mortero,
         Transicion
     }
+    public MainMenu_UI menu;
 
     float duraTransicion = 1f;
     public WhereMiro vista;
@@ -51,6 +54,12 @@ public class NewRotationCamera : MonoBehaviour
 
             //Cogemos la rotación en eje x de la cámara y le restamos el mos_pos de mirar arriba y abajo para que mire hacia arriba si subimos el mos_pos arriba
             rotacionActual -= mos_pos.y * sensibility;
+
+            if(vista == WhereMiro.Ojos)
+            {
+                rotacionActual = Mathf.Clamp(rotacionActual, limitMin, limitMax);
+            }
+            
             //Cambiamos la rotación local de la cámara con los quaternion
             cam.transform.localRotation = Quaternion.Euler(rotacionActual, rotacionZero, rotacionZero);
         }
@@ -60,6 +69,10 @@ public class NewRotationCamera : MonoBehaviour
     public void IrA(WhereMiro destino)
     {
         if (vista == WhereMiro.Transicion) return;
+        if (WhereMiro.Maqueta == destino ||WhereMiro.Mortero == destino)
+        {
+            menu.OcultarEfe();
+        }
         StartCoroutine(Mover(destino));
     }
 
