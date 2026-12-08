@@ -31,6 +31,8 @@ public class Inventario : MonoBehaviour
     private bool seleccionandoParaMortero;
     private Action<ItemGeneral> accionMortero;
 
+    private bool seleccionandoParaCaldero;
+    private Action<ItemGeneral> accionCaldero;
     private void Awake()
     {
         if (InstanceInventario == null)
@@ -46,12 +48,28 @@ public class Inventario : MonoBehaviour
 
     private void Start()
     {
-        // El duplicado que se autodestruye no debe pintar nada
         if (InstanceInventario != this)
             return;
 
         ActualizarVisuales();
     }
+    //Caldero
+    public void ActivarSeleccionCaldero(Action<ItemGeneral> accion)
+    {
+        seleccionandoParaCaldero = true;
+        accionCaldero = accion;
+
+        ActualizarVisuales();
+    }
+
+    public void DesactivarSeleccionCaldero()
+    {
+        seleccionandoParaCaldero = false;
+        accionCaldero = null;
+
+        ActualizarVisuales();
+    }
+
     // Lo llama el MainMenu_UI de cada escena
     public void RegistrarUI(Transform jugador, Transform armario, Transform asecas)
     {
@@ -65,8 +83,6 @@ public class Inventario : MonoBehaviour
 
         ActualizarVisuales();
     }
-
-
 
     // COMPROBAR SI CABE UN TIPO NUEVO
     public bool PuedeAnadir(ItemGeneral item)
@@ -145,7 +161,9 @@ public class Inventario : MonoBehaviour
         foreach (SlotInventario slot in objetos)
         {
             if (slot.objeto == item)
+            {
                 total += slot.cantidad;
+            }
         }
 
         if (total < cantidad)
@@ -341,22 +359,30 @@ public class Inventario : MonoBehaviour
     {
         GameObject boton = Instantiate(botonItemPrefab, contenido);
 
-        MostrarDescripcion descripcion =
-            boton.GetComponent<MostrarDescripcion>();
+        MostrarDescripcion descripcion = boton.GetComponent<MostrarDescripcion>();
 
         if (descripcion != null)
+        {
             descripcion.Configurar(slot.objeto, slot.cantidad);
+        }
 
         Button botonUI = boton.GetComponent<Button>();
-
         botonUI.onClick.AddListener(() =>
         {
             if (esJugador)
             {
-                if (seleccionandoParaMortero)
+                if (seleccionandoParaCaldero)
+                {
+                    accionCaldero?.Invoke(slot.objeto);
+                }
+                else if (seleccionandoParaMortero)
+                {
                     accionMortero?.Invoke(slot.objeto);
+                }  
                 else
+                {
                     PasarAlArmario(slot.objeto);
+                }  
             }
             else
             {
@@ -369,11 +395,12 @@ public class Inventario : MonoBehaviour
     {
         GameObject elemento = Instantiate(botonItemPrefab, contenido);
 
-        MostrarDescripcion descripcion =
-            elemento.GetComponent<MostrarDescripcion>();
+        MostrarDescripcion descripcion = elemento.GetComponent<MostrarDescripcion>();
 
         if (descripcion != null)
+        {
             descripcion.Configurar(slot.objeto, slot.cantidad);
+        }
     }
 
     // INGREDIENTES

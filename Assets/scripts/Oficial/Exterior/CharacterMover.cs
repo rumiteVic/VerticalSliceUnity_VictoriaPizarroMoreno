@@ -107,4 +107,18 @@ public class CharacterMover : MonoBehaviour
         }
         airSpeedFollowupCurrent = 0;
     }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("GoToSpawn"))
+        {
+            transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        input.Disable();
+        input.Dispose();
+
+    }
 }

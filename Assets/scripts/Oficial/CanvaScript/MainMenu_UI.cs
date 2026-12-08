@@ -21,15 +21,16 @@ public class MainMenu_UI : MonoBehaviour
     public GameObject menuInventarioASecas;
 
     public GameObject fImage;
+    public GameObject aiImage;
+    public GameObject mensaje;
     //aaaaaaaaaa
 
     public bool isMainMenu;
     bool isLibroAbierto =false;
 
-    [Header("Contenedores de items (para Inventario)")]
-    public Transform contenidoItemsJugador;   // el Content dentro de inventarioItemPlayer
-    public Transform contenidoItemsArmario;   // opcional, puede quedar vacío
-    public Transform contenidoItemsASecas;    // el Content dentro de menuInventarioASecas
+    public Transform contenidoItemsJugador; 
+    public Transform contenidoItemsArmario;
+    public Transform contenidoItemsASecas;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -42,7 +43,6 @@ public class MainMenu_UI : MonoBehaviour
             menuControles.SetActive(false);
             HUD.SetActive(false);
             libro.SetActive(false);
-            CerrarTodoInventario();
 
         }
         //Sino mostrar hud del game
@@ -75,13 +75,11 @@ public class MainMenu_UI : MonoBehaviour
     {
         menuOpciones.SetActive(false);
         menuPausa.SetActive(false);
-        HUD.SetActive(true);
         SceneManager.LoadScene("MainMenu");
     }
 
     public void GoToOptions()
     {
-        CerrarTodoInventario();
         mainMenu.SetActive(false);
         menuOpciones.SetActive(true);
         menuPausa.SetActive(false);
@@ -96,7 +94,6 @@ public class MainMenu_UI : MonoBehaviour
 
     public void GoToPauseMenu()
     {
-        CerrarTodoInventario();
         mainMenu.SetActive(false);
         menuOpciones.SetActive(false);
         menuPausa.SetActive(true);
@@ -116,7 +113,6 @@ public class MainMenu_UI : MonoBehaviour
         {
             GoToPauseMenu();
         }
-        CerrarTodoInventario();
     }
     public void GoToControlMenu()
     {
@@ -126,7 +122,6 @@ public class MainMenu_UI : MonoBehaviour
         menuControles.SetActive(true);
         HUD.SetActive(false);
         libro.SetActive(false);
-        CerrarTodoInventario();
     }
 
     //Botones del hud
@@ -140,12 +135,10 @@ public class MainMenu_UI : MonoBehaviour
         menuControles.SetActive(false);
         HUD.SetActive(false);
         libro.SetActive(false);
-        CerrarTodoInventario();
     }
 
     public void ReturnToGame()
     {
-        CerrarTodoInventario();
         Time.timeScale = 1f;
         mainMenu.SetActive(false);
         menuOpciones.SetActive(false);
@@ -214,10 +207,10 @@ public class MainMenu_UI : MonoBehaviour
     {
         CerrarHud();
         menuMortero.SetActive(false);
-        inventarioItemPlayer.SetActive(false);
+        inventarioItemPlayer.SetActive(true);
         inventarioItemArmario.SetActive(false);
         inventarioPocionArmario.SetActive(false);
-        inventarioPocionPlayer.SetActive(true);
+        inventarioPocionPlayer.SetActive(false);
         menuPocion.SetActive(true);
     }
 
@@ -285,5 +278,23 @@ public class MainMenu_UI : MonoBehaviour
     public void OcultarEfe()
     {
         fImage.SetActive(false);
+    }
+    public void MostrarI()
+    {
+        aiImage.SetActive(true);
+    }
+    public void OcultarI()
+    {
+        aiImage.SetActive(false);
+    }
+
+    public void MostrarMensaje()
+    {
+        mensaje.SetActive(true);
+    }
+
+    public void OcultarMensaje()
+    {
+        mensaje.SetActive(false);
     }
 }

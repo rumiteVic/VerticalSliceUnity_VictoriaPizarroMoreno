@@ -45,12 +45,6 @@ public class CameraScript : MonoBehaviour
         //Se pone la cámara en la posición del player y con el offset concreto
         cameraPlace = player.position + offset;
 
-        //Se prepara un raycast entre el jugador y la cámara, si el raycast toca algo entre medio
-        //La cámara se pondrá en ese punto y se guardará ese punto
-        //Si deja de chocar con algo del layermask entonces se hace un lerp entre la posición que está y el punto
-        //donde chocó la última vez y se mueve entre esos 2 puntos a cierta velocidad y con el deltaTime
-        //guardada la posición se cambia su transform.position y se pone que la camara mire siempre en
-        //cameraOffset (ese punto)
         RaycastHit hit;
         dir = (cameraPlace - player.position).normalized;
         if (Physics.SphereCast(player.position, 0.2f, dir, out hit, distance, layerMask)){

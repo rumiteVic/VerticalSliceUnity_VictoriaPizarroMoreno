@@ -9,13 +9,13 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: fe8930e8f1ba6c5458dc4755ac603cf6
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
-  - enabled: 1
     path: Assets/Scenes/Estudio.unity
     guid: 04e7acb2a1581974ea4ff5bbf402b6fb
   - enabled: 1
     path: Assets/Scenes/Reino1.unity
     guid: 1431282e33048ec4a9406e1f0cebf0c4
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

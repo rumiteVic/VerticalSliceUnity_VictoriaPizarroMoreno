@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -14,22 +15,41 @@ public class MostrarDescripcion : MonoBehaviour,
     public TMP_Text cantidad;
 
     private ItemGeneral item;
+    private Pociones pocion;
 
+    // CONFIGURAR ITEM
     public void Configurar(ItemGeneral nuevoItem, int cantidadItem)
     {
         item = nuevoItem;
+        pocion = null;
 
         imagen.sprite = item.icon;
         nombre.text = item.itemName;
         cantidad.text = "x" + cantidadItem;
     }
 
+    // CONFIGURAR POCIÓN
+    public void Configurar(Pociones nuevaPocion, int cantidadPocion)
+    {
+        pocion = nuevaPocion;
+        item = null;
+        imagen.sprite = null;
+
+        nombre.text = pocion.nombre;
+        cantidad.text = "x" + cantidadPocion;
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (item == null) return;
+        if (item == null && pocion == null)
+            return;
 
         panelDescripcion.SetActive(true);
-        textoDescripcion.text = item.description;
+
+        if (item != null)
+            textoDescripcion.text = item.description;
+        else
+            textoDescripcion.text = pocion.description;
     }
 
     public void OnPointerExit(PointerEventData eventData)

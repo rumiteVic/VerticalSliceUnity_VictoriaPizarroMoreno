@@ -8,6 +8,10 @@ TagManager:
   - Pocion
   - Mortero
   - ColisionMortero
+  - Caldero
+  - ArmarioPocion
+  - ArmarioItem
+  - GoToSpawn
   layers:
   - Default
   - TransparentFX

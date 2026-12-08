@@ -20,7 +20,7 @@ public class Mortero : MonoBehaviour
     public MainMenu_UI menu;
 
     public FirstPersonMover player;
-    private void Start()
+    void Start()
     {
         caja = GetComponent<BoxCollider>();
 
@@ -50,12 +50,7 @@ public class Mortero : MonoBehaviour
 
         objetoEnMortero = item;
 
-        objetoVisual = Instantiate(
-            objetoEnMortero.prefab,
-            puntoObjeto.position,
-            puntoObjeto.rotation,
-            puntoObjeto
-        );
+        objetoVisual = Instantiate(objetoEnMortero.prefab, puntoObjeto.position, puntoObjeto.rotation, puntoObjeto);
 
         textoContenido.text = objetoEnMortero.itemName;
     }
@@ -112,12 +107,7 @@ public class Mortero : MonoBehaviour
 
         objetoEnMortero = resultado;
 
-        objetoVisual = Instantiate(
-            objetoEnMortero.prefab,
-            puntoObjeto.position,
-            puntoObjeto.rotation,
-            puntoObjeto
-        );
+        objetoVisual = Instantiate(objetoEnMortero.prefab, puntoObjeto.position, puntoObjeto.rotation, puntoObjeto);
 
         textoContenido.text = objetoEnMortero.itemName;
     }

@@ -39,24 +39,6 @@ public class Recoger : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            jugadorCerca = true;
-            menu.MostrarEfe();
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.gameObject.CompareTag("Player"))
-        {
-            jugadorCerca = false;
-            menu.OcultarEfe();
-        }
-    }
-
     public void RecogerItem()
     {
         if (itemsDisponibles.Count <= 0)
@@ -78,6 +60,22 @@ public class Recoger : MonoBehaviour
         {
             if (texto != null)
                 texto.MostrarMensaje();
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            jugadorCerca = true;
+            menu.MostrarEfe();
+        }
+    }
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            jugadorCerca = false;
+            menu.OcultarEfe();
         }
     }
 }

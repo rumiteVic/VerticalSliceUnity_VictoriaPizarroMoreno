@@ -54,17 +54,25 @@ public class ObjetoAfectado : MonoBehaviour
 
             case Pociones.TipoPociones.Crecer:
                 if (escalaObjetivo == escalaMin)
-                    escalaObjetivo = escalaInicio;   
+                {
+                    escalaObjetivo = escalaInicio;
+                }
                 else
+                {
                     escalaObjetivo = escalaMax;
+                }
                 StartCoroutine(ChangeScale(escalaObjetivo));
                 break;
 
             case Pociones.TipoPociones.Menguar:
                 if (escalaObjetivo == escalaMax)
+                {
                     escalaObjetivo = escalaInicio;
+                }
                 else
+                {
                     escalaObjetivo = escalaMin;
+                }
                 StartCoroutine(ChangeScale(escalaObjetivo));
                 break;
 

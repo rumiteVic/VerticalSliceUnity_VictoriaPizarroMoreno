@@ -1,6 +1,8 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using UnityEngine.UI;
 
 public class InventarioPociones : MonoBehaviour
 {
@@ -22,12 +24,15 @@ public class InventarioPociones : MonoBehaviour
     }
 
     [Header("INVENTARIO DEL ARMARIO")]
-    public List<PocionGuardada> pocionesArmario =
-        new List<PocionGuardada>();
+    public List<PocionGuardada> pocionesArmario = new List<PocionGuardada>();
 
     [Header("INVENTARIO DEL JUGADOR - 2 HUECOS")]
-    public PocionGuardada[] pocionesJugador =
-        new PocionGuardada[2];
+    public PocionGuardada[] pocionesJugador = new PocionGuardada[2];
+
+    [Header("INTERFAZ")]
+    public Transform contenidoArmario;
+    public Transform contenidoJugador;
+    public GameObject botonPocionPrefab;
 
     public event Action OnJugadorCambiado;
 
@@ -44,10 +49,24 @@ public class InventarioPociones : MonoBehaviour
         }
     }
 
-    // Un hueco está vacío si es null O si Unity lo ha rellenado con un objeto sin datos.
+    private void Start()
+    {
+        ActualizarVisuales();
+    }
+
+    // COMPROBAR HUECOS VACÍOS
     private bool HuecoVacio(int i)
     {
         return pocionesJugador[i] == null || pocionesJugador[i].datos == null;
+    }
+
+    // REGISTRAR INTERFAZ DE CADA ESCENA
+    public void RegistrarUI(Transform jugador, Transform armario)
+    {
+        contenidoJugador = jugador;
+        contenidoArmario = armario;
+
+        ActualizarVisuales();
     }
 
     // ARMARIO
@@ -58,15 +77,18 @@ public class InventarioPociones : MonoBehaviour
 
         foreach (PocionGuardada slot in pocionesArmario)
         {
-            // Agrupa solo si coinciden tipo y usos.
-            if (slot.datos == datos && slot.usosRestantes == usos)
+            if (slot.datos == datos &&
+                slot.usosRestantes == usos)
             {
                 slot.cantidad++;
+                ActualizarVisuales();
                 return;
             }
         }
 
         pocionesArmario.Add(new PocionGuardada(datos, usos));
+
+        ActualizarVisuales();
     }
 
     // JUGADOR
@@ -83,6 +105,7 @@ public class InventarioPociones : MonoBehaviour
                     new PocionGuardada(datos, datos.usosTotales);
 
                 OnJugadorCambiado?.Invoke();
+                ActualizarVisuales();
                 return true;
             }
         }
@@ -113,15 +136,18 @@ public class InventarioPociones : MonoBehaviour
 
         PocionGuardada grupo = pocionesArmario[indiceArmario];
 
-        pocionesJugador[huecoLibre] =
-            new PocionGuardada(grupo.datos, grupo.usosRestantes);
+        pocionesJugador[huecoLibre] = new PocionGuardada(grupo.datos, grupo.usosRestantes);
 
         grupo.cantidad--;
 
         if (grupo.cantidad <= 0)
+        {
             pocionesArmario.RemoveAt(indiceArmario);
+        }
 
         OnJugadorCambiado?.Invoke();
+        ActualizarVisuales();
+
         return true;
     }
 
@@ -141,6 +167,8 @@ public class InventarioPociones : MonoBehaviour
         pocionesJugador[indiceJugador] = null;
 
         OnJugadorCambiado?.Invoke();
+        ActualizarVisuales();
+
         return true;
     }
 
@@ -158,15 +186,13 @@ public class InventarioPociones : MonoBehaviour
             pocionesJugador[indice] = null;
 
         OnJugadorCambiado?.Invoke();
+        ActualizarVisuales();
     }
 
     // CONSULTAR INVENTARIO DEL JUGADOR
     public Pociones ObtenerPocion(int indice)
     {
-        if (indice < 0 || indice >= 2)
-            return null;
-
-        if (HuecoVacio(indice))
+        if (indice < 0 || indice >= 2 || HuecoVacio(indice))
             return null;
 
         return pocionesJugador[indice].datos;
@@ -174,10 +200,7 @@ public class InventarioPociones : MonoBehaviour
 
     public int ObtenerUsos(int indice)
     {
-        if (indice < 0 || indice >= 2)
-            return 0;
-
-        if (HuecoVacio(indice))
+        if (indice < 0 || indice >= 2 || HuecoVacio(indice))
             return 0;
 
         return pocionesJugador[indice].usosRestantes;
@@ -186,5 +209,91 @@ public class InventarioPociones : MonoBehaviour
     public bool TieneHuecoLibre()
     {
         return HuecoVacio(0) || HuecoVacio(1);
+    }
+
+    // INTERFAZ
+    public void ActualizarVisuales()
+    {
+        ActualizarListaJugador();
+        ActualizarListaArmario();
+    }
+
+    // CREAR LISTA DEL JUGADOR
+    private void ActualizarListaJugador()
+    {
+        if (contenidoJugador == null)
+            return;
+
+        foreach (Transform hijo in contenidoJugador)
+            Destroy(hijo.gameObject);
+
+        for (int i = 0; i < 2; i++)
+        {
+            if (!HuecoVacio(i))
+                CrearBotonJugador(i);
+        }
+    }
+
+    // CREAR LISTA DEL ARMARIO
+    private void ActualizarListaArmario()
+    {
+        if (contenidoArmario == null)
+            return;
+
+        foreach (Transform hijo in contenidoArmario)
+            Destroy(hijo.gameObject);
+
+        for (int i = 0; i < pocionesArmario.Count; i++)
+        {
+            CrearBotonArmario(i);
+        }
+    }
+
+    // BOTÓN DE POCIÓN DEL JUGADOR
+    private void CrearBotonJugador(int indice)
+    {
+        PocionGuardada pocion = pocionesJugador[indice];
+
+        GameObject boton = Instantiate(botonPocionPrefab, contenidoJugador);
+
+        MostrarDescripcion descripcion = boton.GetComponent<MostrarDescripcion>();
+
+        if (descripcion != null)
+        {
+            descripcion.Configurar(pocion.datos, pocion.usosRestantes);
+        }
+        Button botonUI = boton.GetComponent<Button>();
+
+        if (botonUI != null)
+        {
+            botonUI.onClick.AddListener(() =>
+            {
+                PasarAlArmario(indice);
+            });
+        }
+    }
+
+    // BOTÓN DE POCIÓN DEL ARMARIO
+    private void CrearBotonArmario(int indice)
+    {
+        PocionGuardada pocion = pocionesArmario[indice];
+
+        GameObject boton = Instantiate(botonPocionPrefab,contenidoArmario);
+
+        MostrarDescripcion descripcion = boton.GetComponent<MostrarDescripcion>();
+
+        if (descripcion != null)
+        {
+            descripcion.Configurar(pocion.datos, pocion.cantidad);
+        }
+        Button botonUI = boton.GetComponent<Button>();
+
+        if (botonUI != null)
+        {
+            botonUI.onClick.AddListener(() =>
+            {
+                PasarAlJugador(indice);
+            });
+        }
     }
 }

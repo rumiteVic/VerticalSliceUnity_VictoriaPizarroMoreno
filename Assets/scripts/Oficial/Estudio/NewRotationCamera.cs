@@ -19,6 +19,7 @@ public class NewRotationCamera : MonoBehaviour
         Ojos,
         Maqueta,
         Mortero,
+        Caldero,
         Transicion
     }
     public MainMenu_UI menu;
@@ -30,7 +31,6 @@ public class NewRotationCamera : MonoBehaviour
     public Transform whereCamMaqueta;
     public Transform whereCamMortero;
 
-    Coroutine rutine;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -13,12 +13,6 @@ public class DetectarColision : MonoBehaviour
         sphereColl = GetComponent<SphereCollider>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("ColisionMortero"))

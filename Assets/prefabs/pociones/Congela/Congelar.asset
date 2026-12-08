@@ -15,6 +15,7 @@ MonoBehaviour:
   nombre: CongelarMediana
   prefab: {fileID: 8498371489894090554, guid: 2bc8aa8f4326dba418c116e9d7ae46eb, type: 3}
   prefabBotella: {fileID: 1664055235443454072, guid: 1d5635a8bc5651b4aa80bbe461c33d6f, type: 3}
+  icono: {fileID: 21300000, guid: e6929478da47ca748ad666998527db12, type: 3}
   description: Ni idea
   efectos: 0
   usosTotales: 2
