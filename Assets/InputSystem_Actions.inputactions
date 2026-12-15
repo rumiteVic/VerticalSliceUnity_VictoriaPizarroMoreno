@@ -61,7 +61,7 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Previous",
+                    "name": "Antes",
                     "type": "Button",
                     "id": "2776c80d-3c14-4091-8c56-d04ced07a2b0",
                     "expectedControlType": "",
@@ -100,6 +100,33 @@
                     "name": "Armarios",
                     "type": "Button",
                     "id": "a4599729-c1b3-498e-ac4f-87ef53cb7a67",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Despues",
+                    "type": "Button",
+                    "id": "0c272570-0b3d-450d-a157-7feafe6e36cd",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Libro",
+                    "type": "Button",
+                    "id": "4833a45b-bcbc-4a64-87cd-90c16c7cbee7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Esc",
+                    "type": "Button",
+                    "id": "1471e17a-3fc8-4b1d-a8b8-c06603c89b39",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -451,11 +478,11 @@
                 {
                     "name": "",
                     "id": "1534dc16-a6aa-499d-9c3a-22b47347b52a",
-                    "path": "<Keyboard>/leftCtrl",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Previous",
+                    "action": "Antes",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -466,7 +493,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Previous",
+                    "action": "Antes",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -522,6 +549,39 @@
                     "processors": "",
                     "groups": "",
                     "action": "Armarios",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3ad07fd1-b546-4e4a-a4a9-febc47cb4d56",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Despues",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f31e6e46-0f33-4b5c-85c9-f191697fb122",
+                    "path": "<Keyboard>/l",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Libro",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e408dca6-014f-4ec5-bfa6-fe999679e385",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Esc",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

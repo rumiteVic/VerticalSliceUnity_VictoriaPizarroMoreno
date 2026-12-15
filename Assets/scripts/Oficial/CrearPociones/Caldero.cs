@@ -56,6 +56,7 @@ public class Caldero : MonoBehaviour
     // ABRIR CALDERO
     public void AbrirCaldero()
     {
+        Tutorial.Instance.MostrarUnaVez("caldero", "¡Es hora de experimentar! Combina diferentes ingredientes para descubrir nuevas recetas y crear pociones.");
         if (inventario == null)
         {
             inventario = Inventario.InstanceInventario;
@@ -198,6 +199,7 @@ public class Caldero : MonoBehaviour
             ingredientesCaldero.Clear();   // los ingredientes se consumen
             ReiniciarCaldero();
             textoEstado.text = "Poción recogida";
+            Tutorial.Instance.MostrarUnaVez("crearPocion", "¡You did it! You've made your first potion. There are more potions to do!");
         }
         else
         {

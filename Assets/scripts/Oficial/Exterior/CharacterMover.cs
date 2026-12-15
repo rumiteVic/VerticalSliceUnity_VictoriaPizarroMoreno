@@ -26,6 +26,9 @@ public class CharacterMover : MonoBehaviour
     Quaternion lastRot;
 
     public Transform spawnPoint;
+
+    public MainMenu_UI menu;
+    public Libro libro;
     // Start is called before the first frame update
     void Start()
     {
@@ -35,12 +38,37 @@ public class CharacterMover : MonoBehaviour
         gd.groundedUp.AddListener(DroppedOff);
         input = new InputSystem_Actions();
         input.Enable();
+
+        Tutorial.Instance.MostrarUnaVez("salirEstudio", "Explore the place and take ingredients. You can jump by pressing Space");
     }
     private void Update()
     {
         if (gd.grounded && input.Player.Jump.WasPressedThisFrame())
         {
             rb.linearVelocity = transform.up * jumpForce;
+        }
+        if (menu.isLibroAbierto && input.Player.Antes.WasPressedThisFrame())
+        {
+            libro.AnteriorPagina();
+        }
+        if (menu.isLibroAbierto && input.Player.Despues.WasPressedThisFrame())
+        {
+            libro.SiguientePagina();
+        }
+        //Inventario a secas
+        if (menu.isHudAbierto && input.Player.Armarios.WasPressedThisFrame())
+        {
+            menu.SoloInventario();
+        }
+        //Abrir libro
+        if (menu.isHudAbierto && input.Player.Libro.WasPressedThisFrame())
+        {
+            menu.AbrirYCerrarLibro();
+        }
+        //Menu pausa
+        if (menu.isHudAbierto && input.Player.Esc.WasPressedThisFrame())
+        {
+            menu.GoToPauseMenu();
         }
     }
     void FixedUpdate()

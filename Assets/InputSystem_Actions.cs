@@ -147,7 +147,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Previous"",
+                    ""name"": ""Antes"",
                     ""type"": ""Button"",
                     ""id"": ""2776c80d-3c14-4091-8c56-d04ced07a2b0"",
                     ""expectedControlType"": """",
@@ -186,6 +186,33 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""name"": ""Armarios"",
                     ""type"": ""Button"",
                     ""id"": ""a4599729-c1b3-498e-ac4f-87ef53cb7a67"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Despues"",
+                    ""type"": ""Button"",
+                    ""id"": ""0c272570-0b3d-450d-a157-7feafe6e36cd"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Libro"",
+                    ""type"": ""Button"",
+                    ""id"": ""4833a45b-bcbc-4a64-87cd-90c16c7cbee7"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Esc"",
+                    ""type"": ""Button"",
+                    ""id"": ""1471e17a-3fc8-4b1d-a8b8-c06603c89b39"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -537,11 +564,11 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""1534dc16-a6aa-499d-9c3a-22b47347b52a"",
-                    ""path"": ""<Keyboard>/leftCtrl"",
+                    ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Previous"",
+                    ""action"": ""Antes"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -552,7 +579,7 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
-                    ""action"": ""Previous"",
+                    ""action"": ""Antes"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -608,6 +635,39 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Armarios"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3ad07fd1-b546-4e4a-a4a9-febc47cb4d56"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Despues"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f31e6e46-0f33-4b5c-85c9-f191697fb122"",
+                    ""path"": ""<Keyboard>/l"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Libro"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e408dca6-014f-4ec5-bfa6-fe999679e385"",
+                    ""path"": ""<Keyboard>/escape"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Esc"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1201,11 +1261,14 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Interact = m_Player.FindAction("Interact", throwIfNotFound: true);
         m_Player_Calentar = m_Player.FindAction("Calentar", throwIfNotFound: true);
         m_Player_Jump = m_Player.FindAction("Jump", throwIfNotFound: true);
-        m_Player_Previous = m_Player.FindAction("Previous", throwIfNotFound: true);
+        m_Player_Antes = m_Player.FindAction("Antes", throwIfNotFound: true);
         m_Player_Pocion2 = m_Player.FindAction("Pocion2", throwIfNotFound: true);
         m_Player_Pocion1 = m_Player.FindAction("Pocion1", throwIfNotFound: true);
         m_Player_Sprint = m_Player.FindAction("Sprint", throwIfNotFound: true);
         m_Player_Armarios = m_Player.FindAction("Armarios", throwIfNotFound: true);
+        m_Player_Despues = m_Player.FindAction("Despues", throwIfNotFound: true);
+        m_Player_Libro = m_Player.FindAction("Libro", throwIfNotFound: true);
+        m_Player_Esc = m_Player.FindAction("Esc", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1305,11 +1368,14 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Interact;
     private readonly InputAction m_Player_Calentar;
     private readonly InputAction m_Player_Jump;
-    private readonly InputAction m_Player_Previous;
+    private readonly InputAction m_Player_Antes;
     private readonly InputAction m_Player_Pocion2;
     private readonly InputAction m_Player_Pocion1;
     private readonly InputAction m_Player_Sprint;
     private readonly InputAction m_Player_Armarios;
+    private readonly InputAction m_Player_Despues;
+    private readonly InputAction m_Player_Libro;
+    private readonly InputAction m_Player_Esc;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1346,9 +1412,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Jump => m_Wrapper.m_Player_Jump;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Previous".
+        /// Provides access to the underlying input action "Player/Antes".
         /// </summary>
-        public InputAction @Previous => m_Wrapper.m_Player_Previous;
+        public InputAction @Antes => m_Wrapper.m_Player_Antes;
         /// <summary>
         /// Provides access to the underlying input action "Player/Pocion2".
         /// </summary>
@@ -1365,6 +1431,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Armarios".
         /// </summary>
         public InputAction @Armarios => m_Wrapper.m_Player_Armarios;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Despues".
+        /// </summary>
+        public InputAction @Despues => m_Wrapper.m_Player_Despues;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Libro".
+        /// </summary>
+        public InputAction @Libro => m_Wrapper.m_Player_Libro;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Esc".
+        /// </summary>
+        public InputAction @Esc => m_Wrapper.m_Player_Esc;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1409,9 +1487,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Jump.started += instance.OnJump;
             @Jump.performed += instance.OnJump;
             @Jump.canceled += instance.OnJump;
-            @Previous.started += instance.OnPrevious;
-            @Previous.performed += instance.OnPrevious;
-            @Previous.canceled += instance.OnPrevious;
+            @Antes.started += instance.OnAntes;
+            @Antes.performed += instance.OnAntes;
+            @Antes.canceled += instance.OnAntes;
             @Pocion2.started += instance.OnPocion2;
             @Pocion2.performed += instance.OnPocion2;
             @Pocion2.canceled += instance.OnPocion2;
@@ -1424,6 +1502,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Armarios.started += instance.OnArmarios;
             @Armarios.performed += instance.OnArmarios;
             @Armarios.canceled += instance.OnArmarios;
+            @Despues.started += instance.OnDespues;
+            @Despues.performed += instance.OnDespues;
+            @Despues.canceled += instance.OnDespues;
+            @Libro.started += instance.OnLibro;
+            @Libro.performed += instance.OnLibro;
+            @Libro.canceled += instance.OnLibro;
+            @Esc.started += instance.OnEsc;
+            @Esc.performed += instance.OnEsc;
+            @Esc.canceled += instance.OnEsc;
         }
 
         /// <summary>
@@ -1453,9 +1540,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Jump.started -= instance.OnJump;
             @Jump.performed -= instance.OnJump;
             @Jump.canceled -= instance.OnJump;
-            @Previous.started -= instance.OnPrevious;
-            @Previous.performed -= instance.OnPrevious;
-            @Previous.canceled -= instance.OnPrevious;
+            @Antes.started -= instance.OnAntes;
+            @Antes.performed -= instance.OnAntes;
+            @Antes.canceled -= instance.OnAntes;
             @Pocion2.started -= instance.OnPocion2;
             @Pocion2.performed -= instance.OnPocion2;
             @Pocion2.canceled -= instance.OnPocion2;
@@ -1468,6 +1555,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @Armarios.started -= instance.OnArmarios;
             @Armarios.performed -= instance.OnArmarios;
             @Armarios.canceled -= instance.OnArmarios;
+            @Despues.started -= instance.OnDespues;
+            @Despues.performed -= instance.OnDespues;
+            @Despues.canceled -= instance.OnDespues;
+            @Libro.started -= instance.OnLibro;
+            @Libro.performed -= instance.OnLibro;
+            @Libro.canceled -= instance.OnLibro;
+            @Esc.started -= instance.OnEsc;
+            @Esc.performed -= instance.OnEsc;
+            @Esc.canceled -= instance.OnEsc;
         }
 
         /// <summary>
@@ -1811,12 +1907,12 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnJump(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Previous" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Antes" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnPrevious(InputAction.CallbackContext context);
+        void OnAntes(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "Pocion2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
@@ -1845,6 +1941,27 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnArmarios(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Despues" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDespues(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Libro" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnLibro(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Esc" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEsc(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

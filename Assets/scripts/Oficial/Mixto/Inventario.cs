@@ -416,4 +416,20 @@ public class Inventario : MonoBehaviour
 
         return resultado;
     }
+
+    public void ReiniciarInventario()
+    {
+        objetos.Clear();
+        objetosArmario.Clear();
+
+        // Cancelar selecciones pendientes
+        seleccionandoParaMortero = false;
+        accionMortero = null;
+
+        seleccionandoParaCaldero = false;
+        accionCaldero = null;
+
+        // Actualizar las interfaces
+        ActualizarVisuales();
+    }
 }

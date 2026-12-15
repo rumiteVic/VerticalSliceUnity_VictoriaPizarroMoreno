@@ -68,4 +68,9 @@ public class ConexionConMaqueta : MonoBehaviour
 
         return new List<Pociones.TipoPociones>();
     }
+
+    public void ReiniciarCambios()
+    {
+        cambios.Clear();
+    }
 }

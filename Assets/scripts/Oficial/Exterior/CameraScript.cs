@@ -19,6 +19,7 @@ public class CameraScript : MonoBehaviour
     public LayerMask layerMask;
 
     Vector3 cameraOffset;
+    public MainMenu_UI menu;
 
     void Start()
     {
@@ -31,30 +32,39 @@ public class CameraScript : MonoBehaviour
 
     void Update()
     {
-        //Obtiene la posición del mouse en la pantalla y se multiplica por la sensibilidad
-        Vector2 mouse = Mouse.current.delta.ReadValue() * sensibility;
-
-        //Se cambia la rotación de la x y las y en base de la posición del mouse
-        x += mouse.x;
-        y -= mouse.y;
-
-        //Aquí se guarda la rotación de x e y
-        rotation = Quaternion.Euler(y, x, 0f);
-        //Se multiplca la rotación por el offset a ponerse para tener la cámara puesta ligeramente a la derecha
-        offset = rotation * new Vector3(0f, 0f, -distance);
-        //Se pone la cámara en la posición del player y con el offset concreto
-        cameraPlace = player.position + offset;
-
-        RaycastHit hit;
-        dir = (cameraPlace - player.position).normalized;
-        if (Physics.SphereCast(player.position, 0.2f, dir, out hit, distance, layerMask)){
-            cameraPlace = hit.point;
+        if (!menu.isHudAbierto)
+        {
+            return;
         }
-        else{
-            cameraPlace = Vector3.Lerp(transform.position, cameraPlace, Time.deltaTime * speed);
+        else
+        {
+            //Obtiene la posición del mouse en la pantalla y se multiplica por la sensibilidad
+            Vector2 mouse = Mouse.current.delta.ReadValue() * sensibility;
+
+            //Se cambia la rotación de la x y las y en base de la posición del mouse
+            x += mouse.x;
+            y -= mouse.y;
+
+            //Aquí se guarda la rotación de x e y
+            rotation = Quaternion.Euler(y, x, 0f);
+            //Se multiplca la rotación por el offset a ponerse para tener la cámara puesta ligeramente a la derecha
+            offset = rotation * new Vector3(0f, 0f, -distance);
+            //Se pone la cámara en la posición del player y con el offset concreto
+            cameraPlace = player.position + offset;
+
+            RaycastHit hit;
+            dir = (cameraPlace - player.position).normalized;
+            if (Physics.SphereCast(player.position, 0.2f, dir, out hit, distance, layerMask))
+            {
+                cameraPlace = hit.point;
+            }
+            else
+            {
+                cameraPlace = Vector3.Lerp(transform.position, cameraPlace, Time.deltaTime * speed);
+            }
+            cameraOffset = new Vector3(player.position.x + 0.5f, player.position.y, player.position.z);
+            transform.position = cameraPlace;
+            transform.LookAt(cameraOffset);
         }
-        cameraOffset = new Vector3(player.position.x + 0.5f, player.position.y, player.position.z);
-        transform.position = cameraPlace;
-        transform.LookAt(cameraOffset);
     }
 }

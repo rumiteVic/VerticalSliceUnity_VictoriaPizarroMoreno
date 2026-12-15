@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections.Generic;
 using System;
@@ -295,5 +294,22 @@ public class InventarioPociones : MonoBehaviour
                 PasarAlJugador(indice);
             });
         }
+    }
+    public void ReiniciarInventario()
+    {
+        // Vaciar armario
+        pocionesArmario.Clear();
+
+        // Vaciar los dos huecos del jugador
+        for (int i = 0; i < pocionesJugador.Length; i++)
+        {
+            pocionesJugador[i] = null;
+        }
+
+        // Avisar a los sistemas que escuchan cambios
+        OnJugadorCambiado?.Invoke();
+
+        // Actualizar interfaz
+        ActualizarVisuales();
     }
 }

@@ -44,6 +44,10 @@ public class NewRotationCamera : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!menu.isHudAbierto)
+        {
+            return;
+        }
         if (vista == WhereMiro.Ojos || vista == WhereMiro.Maqueta)
         {
             //Cogemos el valor de la posición del ratón
@@ -64,6 +68,7 @@ public class NewRotationCamera : MonoBehaviour
             cam.transform.localRotation = Quaternion.Euler(rotacionActual, rotacionZero, rotacionZero);
         }
         
+        
     }
 
     public void IrA(WhereMiro destino)
@@ -72,6 +77,14 @@ public class NewRotationCamera : MonoBehaviour
         if (WhereMiro.Maqueta == destino ||WhereMiro.Mortero == destino)
         {
             menu.OcultarEfe();
+            if(WhereMiro.Maqueta == destino)
+            {
+                Tutorial.Instance.MostrarUnaVez("maqueta", "This model depicts the world around you. Use your potions to alterate it and find new paths.");
+            }
+            if(WhereMiro.Mortero == destino)
+            {
+                Tutorial.Instance.MostrarUnaVez("mortero","Left click on the pestle and crush things with it to make more stuff!");
+            }
         }
         StartCoroutine(Mover(destino));
     }

@@ -48,6 +48,7 @@ public class FirstPersonMover : MonoBehaviour
     public float margenMaza = 0.05f;
 
     public MainMenu_UI menu;
+    public Libro libro;
 
     public Transform spawnPoint;
 
@@ -147,7 +148,6 @@ public class FirstPersonMover : MonoBehaviour
 
                 cast.canRaycast = false;
                 isWatching = false;
-                menu.OcultarMensaje();
                 rb.constraints &= ~RigidbodyConstraints.FreezeRotationY;
 
                 if (usandoMortero)
@@ -181,8 +181,11 @@ public class FirstPersonMover : MonoBehaviour
                 rb.constraints |= RigidbodyConstraints.FreezeRotationY;
                 rotCam.IrA(NewRotationCamera.WhereMiro.Maqueta);
                 isWatching = true;
-                menu.MostrarMensaje();
                 cast.canRaycast = TienePocionEquipada();
+                if (cast.canRaycast)
+                {
+                    Tutorial.Instance.MostrarUnaVez("usarPocion", "¡Use them on the model! They have many different effects and can change the world.");
+                }
             }
         }
 
@@ -232,10 +235,8 @@ public class FirstPersonMover : MonoBehaviour
 
         // MOVIMIENTO
         if (rotCam.vista == NewRotationCamera.WhereMiro.Ojos &&
-            !usandoArmarioItem &&
-            !usandoArmarioPocion &&
-            !usandoCaldero &&
-            !usandoMortero)
+            !usandoArmarioItem &&!usandoArmarioPocion &&
+            !usandoCaldero &&!usandoMortero)
         {
             move = input.Player.Move.ReadValue<Vector2>();
         }
@@ -244,9 +245,7 @@ public class FirstPersonMover : MonoBehaviour
             move = Vector2.zero;
         }
 
-        if (rotCam.vista != NewRotationCamera.WhereMiro.Ojos &&
-            !isWatching &&
-            !cast.canRaycastMortero)
+        if (rotCam.vista != NewRotationCamera.WhereMiro.Ojos && !isWatching && !cast.canRaycastMortero)
         {
             return;
         }
@@ -291,6 +290,32 @@ public class FirstPersonMover : MonoBehaviour
         if (cast.canRaycastMortero && agarrandoMaza)
         {
             MoverMaza();
+        }
+
+        //Pasar a anterior pagina
+        if(menu.isLibroAbierto && input.Player.Antes.WasPressedThisFrame())
+        {
+            libro.AnteriorPagina();
+        }
+        //Pasar a pagina siguiente
+        if(menu.isLibroAbierto && input.Player.Despues.WasPressedThisFrame())
+        {
+            libro.SiguientePagina();
+        }
+        //Inventario a secas
+        if (menu.isHudAbierto && !armarioItem && !armarioPocion && input.Player.Armarios.WasPressedThisFrame())
+        {
+            menu.SoloInventario();
+        }
+        //Abrir libro
+        if(menu.isHudAbierto && input.Player.Libro.WasPressedThisFrame())
+        {
+            menu.AbrirYCerrarLibro();
+        }
+        //Menu pausa
+        if(menu.isHudAbierto && input.Player.Esc.WasPressedThisFrame())
+        {
+            menu.GoToPauseMenu();
         }
     }
 
