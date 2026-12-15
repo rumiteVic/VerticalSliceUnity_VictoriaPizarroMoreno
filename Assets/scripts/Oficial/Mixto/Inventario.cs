@@ -378,11 +378,11 @@ public class Inventario : MonoBehaviour
                 else if (seleccionandoParaMortero)
                 {
                     accionMortero?.Invoke(slot.objeto);
-                }  
+                }
                 else
                 {
                     PasarAlArmario(slot.objeto);
-                }  
+                }
             }
             else
             {

@@ -16,6 +16,10 @@ public class Recoger : MonoBehaviour
     public MainMenu_UI menu;
     private InputSystem_Actions input;
 
+    [Header("Recogida del río")]
+    public ObjetoAfectado estadoRio;
+    public ItemGeneral agua;
+    public ItemGeneral hielo;
     private void Awake()
     {
         input = new InputSystem_Actions();
@@ -41,10 +45,31 @@ public class Recoger : MonoBehaviour
 
     public void RecogerItem()
     {
+        ItemGeneral item;
+
+        // Si es un río, decidimos qué recoger según su estado
+        if (estadoRio != null)
+        {
+            item = estadoRio.estaCongelado ? hielo : agua;
+
+            if (Inventario.InstanceInventario.AddItem(item, 1))
+            {
+                Debug.Log("Has recogido: " + item.itemName);
+            }
+            else
+            {
+                if (texto != null)
+                    texto.MostrarMensaje();
+            }
+
+            return;
+        }
+
+        // Recogida normal de otros objetos
         if (itemsDisponibles.Count <= 0)
             return;
 
-        ItemGeneral item = itemsDisponibles[0];
+        item = itemsDisponibles[0];
 
         if (Inventario.InstanceInventario.AddItem(item, 1))
         {

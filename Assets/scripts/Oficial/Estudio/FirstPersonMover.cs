@@ -26,7 +26,7 @@ public class FirstPersonMover : MonoBehaviour
 
     // POCIONES
     public InventarioPociones inventarioPociones;
-
+    public MostrarTexto leTexto;
     public PocionObjeto pocion;
 
     public Transform whereMano;
@@ -257,19 +257,30 @@ public class FirstPersonMover : MonoBehaviour
                 cast.bola != null &&
                 pocion != null)
             {
-                Pociones datos =
-                    inventarioPociones.ObtenerPocion(pocionSeleccionada - 1);
-
-                if (datos != null && datos.prefab != null)
+                if (!cast.puedeLanzar)
                 {
-                    Vector3 puntoGota = new Vector3(cast.bola.transform.position.x,cast.bola.transform.position.y + 3f,cast.bola.transform.position.z);
+                    if (leTexto != null)
+                        leTexto.MostrarMensaje();
 
-                    // Creamos la gota.
-                    Instantiate(datos.prefab,puntoGota,transform.rotation);
-
-                    // Descontamos un uso del inventario.
-                    inventarioPociones.GastarUso(pocionSeleccionada - 1);
+                    Debug.Log("Aquí no se puede lanzar una poción");
+                    return;
                 }
+                else
+                {
+                    Pociones datos = inventarioPociones.ObtenerPocion(pocionSeleccionada - 1);
+
+                    if (datos != null && datos.prefab != null)
+                    {
+                        Vector3 puntoGota = new Vector3(cast.bola.transform.position.x, cast.bola.transform.position.y + 3f, cast.bola.transform.position.z);
+
+                        // Creamos la gota.
+                        Instantiate(datos.prefab, puntoGota, transform.rotation);
+
+                        // Descontamos un uso del inventario.
+                        inventarioPociones.GastarUso(pocionSeleccionada - 1);
+                    }
+                }
+                
             }
         }
 

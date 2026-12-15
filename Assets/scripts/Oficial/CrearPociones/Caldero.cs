@@ -27,17 +27,17 @@ public class Caldero : MonoBehaviour
     private bool confirmado;
     private bool calentando;
     private bool pocionLista;
-
+    private bool minijuegoActivo;
     private Pociones resultado;
 
     private Inventario inventario;
     private InventarioPociones inventarioPociones;
     public MainMenu_UI menu;
-
+    public MiniJuego miniJuego;
     [Header("Explosion")]
     public GameObject prefabExplosion;
     public Transform puntoExplosion;
-    private bool Bloqueado => confirmado || calentando || pocionLista;
+    private bool Bloqueado => confirmado || calentando || pocionLista || minijuegoActivo;
 
     private void Start()
     {
@@ -122,10 +122,31 @@ public class Caldero : MonoBehaviour
     // CONFIRMAR
     public void ConfirmarIngredientes()
     {
-        if (confirmado || ingredientesCaldero.Count < minIngredientes)return;
+        if (confirmado || minijuegoActivo ||
+            ingredientesCaldero.Count < minIngredientes)
+            return;
 
-        confirmado = true;
-        textoEstado.text = "Pulsa C para calentar el caldero";
+        minijuegoActivo = true;
+        ActualizarInterfaz();
+
+        miniJuego.Iniciar(RecibirResultadoMinijuego);
+    }
+
+    private void RecibirResultadoMinijuego(bool exito)
+    {
+        minijuegoActivo = false;
+
+        if (exito)
+        {
+            confirmado = true;
+            textoEstado.text =
+                "¡Perfecto! Pulsa C para calentar el caldero.";
+        }
+        else
+        {
+            textoEstado.text =
+                "Has fallado. Puedes volver a intentarlo.";
+        }
 
         ActualizarInterfaz();
     }
@@ -153,7 +174,7 @@ public class Caldero : MonoBehaviour
                 resultado = receta.resultado;
                 pocionLista = true;
 
-                textoEstado.text = "¡Poción preparada!";
+                textoEstado.text = "¡Has preparado: " + resultado.nombre + "!";
                 botonRecoger.interactable = true;
 
                 ActualizarInterfaz();
@@ -230,7 +251,7 @@ public class Caldero : MonoBehaviour
         calentando = false;
         pocionLista = false;
         resultado = null;
-
+        minijuegoActivo = false;
         botonRecoger.interactable = false;
 
         ActualizarInterfaz();

@@ -17,12 +17,13 @@ public class ObjetoAfectado : MonoBehaviour
 
     public string identificador;
     public bool esMaqueta;
+    public bool estaCongelado = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         escalaInicio = new Vector3(transform.localScale.x, transform.localScale.y, transform.localScale.z);
-        escalaMin = new Vector3(transform.localScale.x * 0.5f, transform.localScale.y * 0.5f, transform.localScale.z * 0.5f);
-        escalaMax = new Vector3(transform.localScale.x * 2, transform.localScale.y * 2, transform.localScale.z * 2);
+        escalaMin = new Vector3(transform.localScale.x * 0.75f, transform.localScale.y * 0.75f, transform.localScale.z * 0.75f);
+        escalaMax = new Vector3(transform.localScale.x * 1.25f, transform.localScale.y * 1.25f, transform.localScale.z * 1.25f);
         escalaObjetivo = escalaInicio;
         coll = coll.GetComponent<BoxCollider>();
         if (ConexionConMaqueta.Instance != null)
@@ -49,6 +50,7 @@ public class ObjetoAfectado : MonoBehaviour
         switch (efectos)
         {
             case Pociones.TipoPociones.Congelar:
+                estaCongelado = true;
                 coll.isTrigger = false;
                 break;
 
@@ -108,6 +110,7 @@ public class ObjetoAfectado : MonoBehaviour
         switch (efectos)
         {
             case Pociones.TipoPociones.Congelar:
+                estaCongelado = true;
                 coll.isTrigger = false;
                 break;
 
@@ -127,18 +130,6 @@ public class ObjetoAfectado : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            if (esSaltarin)
-            {
-                Rigidbody rb = collision.gameObject.GetComponent<Rigidbody>();
-                rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
-                rb.AddForce(Vector3.up * 10f, ForceMode.Impulse);
-            }
-        }
-    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -149,6 +140,15 @@ public class ObjetoAfectado : MonoBehaviour
             {
                 AplicarEfecto(dato.datosPocion.efectos);
                 Destroy(other.gameObject);
+            }
+        }
+        if (other.gameObject.CompareTag("Player"))
+        {
+            if (esSaltarin)
+            {
+                Rigidbody rb = other.gameObject.GetComponent<Rigidbody>();
+                rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
+                rb.AddForce(Vector3.up * 28f, ForceMode.Impulse);
             }
         }
     }

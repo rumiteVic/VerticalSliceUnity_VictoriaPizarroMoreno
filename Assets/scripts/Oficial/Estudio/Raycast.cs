@@ -6,8 +6,9 @@ public class Raycast : MonoBehaviour
     public bool canRaycast;
     public GameObject bola;
     public LayerMask layer;
+    public LayerMask canLanzar;
     public GameObject objetoDetectado = null;
-
+    public bool puedeLanzar = false;
     //Para el mortero
     public bool canRaycastMortero;
     public Camera cam;
@@ -30,9 +31,11 @@ public class Raycast : MonoBehaviour
             {
                 objetoDetectado = hit.collider.gameObject;
                 bola.transform.position = hit.point;
+                puedeLanzar = (canLanzar.value & (1 << hit.collider.gameObject.layer)) != 0;
             }
             else
             {
+                puedeLanzar = false;
                 objetoDetectado = null;
             }
         }
