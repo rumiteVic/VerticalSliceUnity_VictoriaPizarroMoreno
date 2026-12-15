@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 4bc479fccc2471d27cd516b30b1b3872
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 374760
+  packageName: 'Pro Nature Biome: Starter Pack'
+  packageVersion: 1.2.1
+  assetPath: Assets/FinottiGames/Editor/WelcomeCenter/Core/FGWelcomeWindow.cs
+  uploadId: 1086106

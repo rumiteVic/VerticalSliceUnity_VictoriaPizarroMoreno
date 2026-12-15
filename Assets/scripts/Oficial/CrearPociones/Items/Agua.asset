@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d281bd39e08e884e9c2247a33ec3d2e, type: 3}
+  m_Name: Agua
+  m_EditorClassIdentifier: Assembly-CSharp::ItemGeneral
+  itemName: Botella de agua
+  description: Una botella con agua fresquita
+  icon: {fileID: 21300000, guid: 94d542e7530a4fd43acb82b8c0374571, type: 3}
+  prefab: {fileID: 919132149155446097, guid: 8e8129e34e153df4c9172afe8bd41bcb, type: 3}
+  morteroResult: {fileID: 0}

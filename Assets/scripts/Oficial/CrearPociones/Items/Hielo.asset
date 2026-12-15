@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d281bd39e08e884e9c2247a33ec3d2e, type: 3}
+  m_Name: Hielo
+  m_EditorClassIdentifier: Assembly-CSharp::ItemGeneral
+  itemName: Hielo
+  description: Agua congelada
+  icon: {fileID: 21300000, guid: 5c5197c0ffb5e6f41bf9c9767f6184bc, type: 3}
+  prefab: {fileID: 7708683056545211930, guid: a03f38c3d42227b4d9c55334eec98e3d, type: 3}
+  morteroResult: {fileID: 0}

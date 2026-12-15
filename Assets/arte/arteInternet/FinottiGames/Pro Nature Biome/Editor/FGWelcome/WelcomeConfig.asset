@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4c77999e1873f536eeea17479eea934, type: 3}
+  m_Name: WelcomeConfig
+  m_EditorClassIdentifier: FinottiGames.WelcomeCenter.Editor::FinottiGames.WelcomeCenter.FGWelcomeConfig
+  productName: 'Pro Nature Biome: Starter Pack'
+  assetStoreId: 374760
+  productVersion: 1.0
+  coverImage: {fileID: 2800000, guid: 7d3eef851890bc741a3e77137350b30c, type: 3}
+  publisherName: FinottiGames
+  gettingStarted: Open the documentation and explore the included demo scenes. Check
+    the render pipeline requirements before adding assets to your own scene.
+  documentation: {fileID: 102900000, guid: 2ee2f22644d930a448be935a9067c5ce, type: 3}
+  productFolder: {fileID: 102900000, guid: f9ca61fe81a8c7045b3cedc0f927a6ef, type: 3}
+  demoScenes:
+  - {fileID: 102900000, guid: faf9c179b6b7cf84690c1fa17083a413, type: 3}
+  storeUrl: https://assetstore.unity.com/packages/3d/environments/pro-nature-biome-starter-pack-374760
+  reviewsUrl: https://assetstore.unity.com/packages/3d/environments/pro-nature-biome-starter-pack-374760#reviews
+  supportUrl: 
+  communityUrl: 
+  feedbackMessage: 'After exploring the package, I''d love to hear your honest feedback.
+    Your review helps me improve the assets and future updates. Already building
+    something with these assets? I''d love to see your project '
+  showReviewButton: 1
+  showOnFirstImport: 1

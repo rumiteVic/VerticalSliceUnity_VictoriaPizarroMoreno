@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a8a1eeb9f5367e404b0ff86d8921d8f0
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 374760
+  packageName: 'Pro Nature Biome: Starter Pack'
+  packageVersion: 1.2.1
+  assetPath: Assets/FinottiGames/Editor/WelcomeCenter/FinottiGames.WelcomeCenter.Editor.asmdef
+  uploadId: 1086106
