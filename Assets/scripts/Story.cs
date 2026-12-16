@@ -30,6 +30,8 @@ public class Story : MonoBehaviour
     private Coroutine corrutinaTexto;
 
     public InputSystem_Actions input;
+    public FirstPersonMover move;
+    public CharacterMover mover;
 
     private string ClaveDialogo
     {
@@ -53,9 +55,15 @@ public class Story : MonoBehaviour
 
         if (iniciarAlComenzar)
         {
-            // El tutorial inicial empieza automáticamente,
+            // El tutorial inicial empieza automï¿½ticamente,
             // pero solo la primera vez.
             StartDialogue();
+            if(move != null){
+                move.enabled = false;
+            }
+            if(mover != null){
+                move.enabled = false;
+            }
         }
     }
 
@@ -73,7 +81,7 @@ public class Story : MonoBehaviour
             return;
         }
 
-        // Avanzar diálogo
+        // Avanzar diï¿½logo
         if (input.Player.Attack.WasPressedThisFrame())
         {
             if (typing)
@@ -154,7 +162,16 @@ public class Story : MonoBehaviour
         if (playerNearby && !iniciarAlComenzar)
         {
             if (!activarUnaVez || !YaSeMostro())
+            {
                 botonF.SetActive(true);
+            }
+            if(move != null)
+            {
+                move.enabled = true;
+            }
+            if(mover != null){
+                move.enabled = true;
+            }
         }
     }
 

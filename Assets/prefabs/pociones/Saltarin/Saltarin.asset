@@ -15,7 +15,7 @@ MonoBehaviour:
   nombre: "Saltarin Peque\xF1a"
   prefab: {fileID: 8498371489894090554, guid: cc915485e44dba34a8ef634767c51450, type: 3}
   prefabBotella: {fileID: 1664055235443454072, guid: 91ff6dcf604751b42823957c8719bc0c, type: 3}
-  icono: {fileID: 21300000, guid: 5d32fc587b91c2a429f914a6cb2bc801, type: 3}
+  icono: {fileID: 21300000, guid: 421519b997cb4d84289bfae0254947e6, type: 3}
   description: Ni idea
   efectos: 3
   usosTotales: 1

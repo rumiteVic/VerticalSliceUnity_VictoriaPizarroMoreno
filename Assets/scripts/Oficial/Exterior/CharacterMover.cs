@@ -40,7 +40,6 @@ public class CharacterMover : MonoBehaviour
         gd.groundedUp.AddListener(DroppedOff);
         input = new InputSystem_Actions();
         input.Enable();
-
         Tutorial.Instance.MostrarUnaVez("salirEstudio", "Explore the place and take ingredients. You can jump by pressing Space");
     }
     private void Update()
@@ -74,11 +73,6 @@ public class CharacterMover : MonoBehaviour
         {
             menu.GoToPauseMenu();
         }
-
-        Vector3 velocity = rb.linearVelocity;
-        velocity.y = 0;
-        animator.SetFloat("Speed", velocity.magnitude);
-
         animator.SetBool("isGrounded", gd.grounded);
     }
     void FixedUpdate()
@@ -107,9 +101,6 @@ public class CharacterMover : MonoBehaviour
     }
     void Movement()
     {
-        Debug.Log("Grounded: " + gd.grounded);
-        Debug.Log("Input: " + input.Player.Move.ReadValue<Vector2>());
-        Debug.Log("Velocity: " + rb.linearVelocity);
         if (gd.grounded)
         {
             Vector3 mov = input.Player.Move.ReadValue<Vector2>();
@@ -134,7 +125,7 @@ public class CharacterMover : MonoBehaviour
             {
                 currentMov = Vector3.Lerp(currentMov, mov, movementDeceleration * Time.fixedDeltaTime);
             }
-
+            animator.SetFloat("Speed", mov.magnitude);
             Debug.DrawRay(transform.position, currentMov, Color.green);
             Quaternion rot = currentMov.magnitude > 0.01f ? Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(currentMov), speedTurn * Time.fixedDeltaTime) : transform.rotation;
             rb.Move(rb.position + currentMov * speedMovement * Time.fixedDeltaTime, rot);

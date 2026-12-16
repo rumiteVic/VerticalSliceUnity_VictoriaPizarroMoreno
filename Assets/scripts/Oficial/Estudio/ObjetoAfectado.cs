@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEngine.Audio;
 public class ObjetoAfectado : MonoBehaviour
 {
 
@@ -18,6 +19,8 @@ public class ObjetoAfectado : MonoBehaviour
     public string identificador;
     public bool esMaqueta;
     public bool estaCongelado = false;
+
+    public AudioSource audio;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -43,7 +46,7 @@ public class ObjetoAfectado : MonoBehaviour
         if (!efectosPermitidos.Contains(efectos))
         {
             if (leTexto != null) leTexto.MostrarMensaje();
-            Debug.Log("Este objeto no permite esa poción");
+            Debug.Log("Este objeto no permite esa pociï¿½n");
             return;
         }
 
@@ -138,6 +141,7 @@ public class ObjetoAfectado : MonoBehaviour
             PocionObjeto dato = other.GetComponent<PocionObjeto>();
             if (dato != null)
             {
+                audio.Play();
                 AplicarEfecto(dato.datosPocion.efectos);
                 Destroy(other.gameObject);
             }

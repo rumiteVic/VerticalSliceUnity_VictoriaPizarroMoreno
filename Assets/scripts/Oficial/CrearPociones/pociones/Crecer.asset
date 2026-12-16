@@ -16,4 +16,5 @@ MonoBehaviour:
   ingredientes:
   - {fileID: 11400000, guid: 27cd87cc57dd5364abbe97f18561e9d1, type: 2}
   - {fileID: 11400000, guid: 27cd87cc57dd5364abbe97f18561e9d1, type: 2}
+  - {fileID: 11400000, guid: 27cd87cc57dd5364abbe97f18561e9d1, type: 2}
   resultado: {fileID: 11400000, guid: e5840edd95710b649baf978ea424862a, type: 2}
