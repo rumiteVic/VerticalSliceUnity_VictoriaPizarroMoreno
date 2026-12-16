@@ -96,9 +96,26 @@ public class MainMenu_UI : MonoBehaviour
         // Borrar cambios de la maqueta
         if (ConexionConMaqueta.Instance != null)
             ConexionConMaqueta.Instance.ReiniciarCambios();
-
+        ReiniciarTutorial();
         // Empezar partida nueva
         SceneManager.LoadScene("Estudio");
+    }
+
+    public void ReiniciarTutorial()
+    {
+        PlayerPrefs.DeleteKey("Tutorial_bienvenida");
+
+        PlayerPrefs.DeleteKey("Tutorial_maqueta");
+        PlayerPrefs.DeleteKey("Tutorial_mortero");
+        PlayerPrefs.DeleteKey("Tutorial_caldero");
+        PlayerPrefs.DeleteKey("Tutorial_salirEstudio");
+        PlayerPrefs.DeleteKey("Tutorial_crearPocion");
+        PlayerPrefs.DeleteKey("Tutorial_usarPocion");
+        PlayerPrefs.DeleteKey("Tutorial_pocionNueva");
+
+        PlayerPrefs.Save();
+
+        Debug.Log("Tutorial reiniciado");
     }
     public void PlayGame()
     {

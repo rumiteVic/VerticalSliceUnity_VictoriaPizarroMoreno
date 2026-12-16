@@ -11,7 +11,7 @@ public class ObjetoAfectado : MonoBehaviour
     Vector3 escalaMin;
     Vector3 escalaInicio;
     Vector3 escalaObjetivo;
-    public BoxCollider coll;
+    public Collider coll;
     bool esSaltarin = false;
 
 
@@ -25,7 +25,7 @@ public class ObjetoAfectado : MonoBehaviour
         escalaMin = new Vector3(transform.localScale.x * 0.75f, transform.localScale.y * 0.75f, transform.localScale.z * 0.75f);
         escalaMax = new Vector3(transform.localScale.x * 1.25f, transform.localScale.y * 1.25f, transform.localScale.z * 1.25f);
         escalaObjetivo = escalaInicio;
-        coll = coll.GetComponent<BoxCollider>();
+        coll = GetComponent<Collider>();
         if (ConexionConMaqueta.Instance != null)
         {
             List<Pociones.TipoPociones> efectos =

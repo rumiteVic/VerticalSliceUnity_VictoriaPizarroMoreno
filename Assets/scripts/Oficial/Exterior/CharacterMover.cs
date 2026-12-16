@@ -29,6 +29,8 @@ public class CharacterMover : MonoBehaviour
 
     public MainMenu_UI menu;
     public Libro libro;
+
+    public Animator animator;
     // Start is called before the first frame update
     void Start()
     {
@@ -46,6 +48,8 @@ public class CharacterMover : MonoBehaviour
         if (gd.grounded && input.Player.Jump.WasPressedThisFrame())
         {
             rb.linearVelocity = transform.up * jumpForce;
+            animator.SetTrigger("Jump");
+
         }
         if (menu.isLibroAbierto && input.Player.Antes.WasPressedThisFrame())
         {
@@ -70,6 +74,12 @@ public class CharacterMover : MonoBehaviour
         {
             menu.GoToPauseMenu();
         }
+
+        Vector3 velocity = rb.linearVelocity;
+        velocity.y = 0;
+        animator.SetFloat("Speed", velocity.magnitude);
+
+        animator.SetBool("isGrounded", gd.grounded);
     }
     void FixedUpdate()
     {
@@ -97,6 +107,9 @@ public class CharacterMover : MonoBehaviour
     }
     void Movement()
     {
+        Debug.Log("Grounded: " + gd.grounded);
+        Debug.Log("Input: " + input.Player.Move.ReadValue<Vector2>());
+        Debug.Log("Velocity: " + rb.linearVelocity);
         if (gd.grounded)
         {
             Vector3 mov = input.Player.Move.ReadValue<Vector2>();
