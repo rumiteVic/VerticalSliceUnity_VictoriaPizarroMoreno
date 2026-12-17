@@ -20,7 +20,7 @@ public class ObjetoAfectado : MonoBehaviour
     public bool esMaqueta;
     public bool estaCongelado = false;
 
-    public AudioSource audio;
+    public AudioSource audios;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,7 +46,7 @@ public class ObjetoAfectado : MonoBehaviour
         if (!efectosPermitidos.Contains(efectos))
         {
             if (leTexto != null) leTexto.MostrarMensaje();
-            Debug.Log("Este objeto no permite esa poci�n");
+            Debug.Log("Este objeto no permite esa pocion");
             return;
         }
 
@@ -141,7 +141,7 @@ public class ObjetoAfectado : MonoBehaviour
             PocionObjeto dato = other.GetComponent<PocionObjeto>();
             if (dato != null)
             {
-                audio.Play();
+                audios.Play();
                 AplicarEfecto(dato.datosPocion.efectos);
                 Destroy(other.gameObject);
             }
@@ -153,6 +153,19 @@ public class ObjetoAfectado : MonoBehaviour
                 Rigidbody rb = other.gameObject.GetComponent<Rigidbody>();
                 rb.linearVelocity = new Vector3(rb.linearVelocity.x, 0f, rb.linearVelocity.z);
                 rb.AddForce(Vector3.up * 28f, ForceMode.Impulse);
+            }
+        }
+    }
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Pocion"))
+        {
+            PocionObjeto dato = collision.gameObject.GetComponent<PocionObjeto>();
+            if (dato != null)
+            {
+                audios.Play();
+                AplicarEfecto(dato.datosPocion.efectos);
+                Destroy(collision.gameObject);
             }
         }
     }

@@ -63,6 +63,8 @@ public class FirstPersonMover : MonoBehaviour
     bool usandoArmarioItem = false;
     bool armarioPocion = false;
     bool usandoArmarioPocion = false;
+
+    public bool nope = false;
     private void Start()
     {
         input = new InputSystem_Actions();
@@ -90,8 +92,6 @@ public class FirstPersonMover : MonoBehaviour
         {
             inventarioPociones.OnJugadorCambiado -= ActualizarPocionEquipada;
         }
-        input.Disable();
-        input.Dispose();
     }
 
     //Se dibujan 2 esferas, la segunda detectará si hay suelo o no
@@ -128,6 +128,8 @@ public class FirstPersonMover : MonoBehaviour
         if (inventarioPociones == null)
             return;
 
+        if (nope)
+            return;
         // INTERACTUAR
         if (rotCam.vista != NewRotationCamera.WhereMiro.Transicion &&
             input.Player.Interact.WasPressedThisFrame())
@@ -148,7 +150,6 @@ public class FirstPersonMover : MonoBehaviour
 
                 cast.canRaycast = false;
                 isWatching = false;
-                rb.constraints &= ~RigidbodyConstraints.FreezeRotationY;
 
                 if (usandoMortero)
                 {
@@ -178,7 +179,6 @@ public class FirstPersonMover : MonoBehaviour
             }
             else if (canF)
             {
-                rb.constraints |= RigidbodyConstraints.FreezeRotationY;
                 rotCam.IrA(NewRotationCamera.WhereMiro.Maqueta);
                 isWatching = true;
                 cast.canRaycast = TienePocionEquipada();
@@ -316,10 +316,21 @@ public class FirstPersonMover : MonoBehaviour
         //Inventario a secas
         if (menu.isHudAbierto && !armarioItem && !armarioPocion && input.Player.Armarios.WasPressedThisFrame())
         {
-            menu.SoloInventario();
+            if (menu.isHudAbierto)
+            {
+                menu.SoloInventario();
+            }
+            else
+            {
+                menu.CerrarTodoInventario();
+            }
+        }
+        if(menu.isLibroAbierto && !menu.isHudAbierto && input.Player.Libro.WasPressedThisFrame())
+        {
+            menu.AbrirYCerrarLibro();
         }
         //Abrir libro
-        if(menu.isHudAbierto && input.Player.Libro.WasPressedThisFrame())
+        else if (menu.isHudAbierto && input.Player.Libro.WasPressedThisFrame())
         {
             menu.AbrirYCerrarLibro();
         }
@@ -347,7 +358,6 @@ public class FirstPersonMover : MonoBehaviour
     {
         ActualizarPocionEquipada(false);
     }
-
 
     private void ActualizarPocionEquipada(bool forzarCambio)
     {

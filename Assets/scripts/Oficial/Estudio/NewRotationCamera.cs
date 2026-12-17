@@ -105,9 +105,7 @@ public class NewRotationCamera : MonoBehaviour
         {
             t += Time.deltaTime / duraTransicion;
             // Se lee meta cada frame para que, al volver, siga al jugador
-            cam.transform.SetPositionAndRotation(
-                Vector3.Lerp(pos0, meta.position, t),
-                Quaternion.Slerp(rot0, meta.rotation, t));
+            cam.transform.SetPositionAndRotation(Vector3.Lerp(pos0, meta.position, t), Quaternion.Slerp(rot0, meta.rotation, t));
             yield return null;
         }
 

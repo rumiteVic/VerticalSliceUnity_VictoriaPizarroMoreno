@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemGeneral
   itemName: Botella de agua
   description: Una botella con agua fresquita
-  icon: {fileID: 21300000, guid: 94d542e7530a4fd43acb82b8c0374571, type: 3}
+  icon: {fileID: 21300000, guid: d2ab0d87528a9284b9b16f4d66c39172, type: 3}
   prefab: {fileID: 919132149155446097, guid: 8e8129e34e153df4c9172afe8bd41bcb, type: 3}
   morteroResult: {fileID: 0}

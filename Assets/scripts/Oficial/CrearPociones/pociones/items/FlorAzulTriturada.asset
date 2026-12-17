@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemGeneral
   itemName: Flor azul Triturada
   description: Flor azul triturada
-  icon: {fileID: 21300000, guid: 8e71da6794621e742998258091a8e8c7, type: 3}
+  icon: {fileID: 21300000, guid: e247e541fd5241c4a99329bdf55966f0, type: 3}
   prefab: {fileID: 2361199489857987575, guid: adb310506c3a2b84493bb322ed0bb702, type: 3}
   morteroResult: {fileID: 0}

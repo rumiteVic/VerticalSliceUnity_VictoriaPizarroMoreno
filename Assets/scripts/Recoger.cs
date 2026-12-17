@@ -54,6 +54,7 @@ public class Recoger : MonoBehaviour
 
             if (Inventario.InstanceInventario.AddItem(item, 1))
             {
+                texto.MostrarMensaje2(item.itemName);
                 Debug.Log("Has recogido: " + item.itemName);
             }
             else
@@ -61,30 +62,26 @@ public class Recoger : MonoBehaviour
                 if (texto != null)
                     texto.MostrarMensaje();
             }
-
             return;
         }
 
-        // Recogida normal de otros objetos
+        //No hay más objetos disponibles para recoger
         if (itemsDisponibles.Count <= 0)
+        {
             return;
+        }
 
         item = itemsDisponibles[0];
 
         if (Inventario.InstanceInventario.AddItem(item, 1))
         {
             itemsDisponibles.RemoveAt(0);
-
+            texto.MostrarMensaje2(item.itemName);
             if (modelosItems.Count > 0)
             {
                 Destroy(modelosItems[0]);
                 modelosItems.RemoveAt(0);
             }
-        }
-        else
-        {
-            if (texto != null)
-                texto.MostrarMensaje();
         }
     }
     private void OnTriggerEnter(Collider other)

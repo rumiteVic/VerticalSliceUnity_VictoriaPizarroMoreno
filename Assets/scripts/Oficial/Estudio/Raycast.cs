@@ -31,7 +31,7 @@ public class Raycast : MonoBehaviour
             {
                 objetoDetectado = hit.collider.gameObject;
                 bola.transform.position = hit.point;
-                puedeLanzar = (canLanzar.value & (1 << hit.collider.gameObject.layer)) != 0;
+                puedeLanzar = hit.collider.gameObject.layer == LayerMask.NameToLayer("AfectarObjeto");
             }
             else
             {

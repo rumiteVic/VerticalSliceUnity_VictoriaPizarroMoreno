@@ -220,7 +220,7 @@ public class Caldero : MonoBehaviour
             ingredientesCaldero.Clear();   // los ingredientes se consumen
             ReiniciarCaldero();
             textoEstado.text = "Poción recogida";
-            Tutorial.Instance.MostrarUnaVez("crearPocion", "¡You did it! You've made your first potion. There are more potions to do!");
+            Tutorial.Instance.MostrarUnaVez("crearPocion", "¡You did it! You can carry 2 potions, change with or 1 or 2");
         }
         else
         {

@@ -31,6 +31,7 @@ public class CharacterMover : MonoBehaviour
     public Libro libro;
 
     public Animator animator;
+    public bool nope = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -40,10 +41,15 @@ public class CharacterMover : MonoBehaviour
         gd.groundedUp.AddListener(DroppedOff);
         input = new InputSystem_Actions();
         input.Enable();
+        Cursor.visible = false;
         Tutorial.Instance.MostrarUnaVez("salirEstudio", "Explore the place and take ingredients. You can jump by pressing Space");
     }
     private void Update()
     {
+        if (nope)
+        {
+            return;
+        }
         if (gd.grounded && input.Player.Jump.WasPressedThisFrame())
         {
             rb.linearVelocity = transform.up * jumpForce;
@@ -63,8 +69,12 @@ public class CharacterMover : MonoBehaviour
         {
             menu.SoloInventario();
         }
+        if (menu.isLibroAbierto && !menu.isHudAbierto && input.Player.Libro.WasPressedThisFrame())
+        {
+            menu.AbrirYCerrarLibro();
+        }
         //Abrir libro
-        if (menu.isHudAbierto && input.Player.Libro.WasPressedThisFrame())
+        else if (menu.isHudAbierto && input.Player.Libro.WasPressedThisFrame())
         {
             menu.AbrirYCerrarLibro();
         }

@@ -18,4 +18,17 @@ public class MostrarTexto : MonoBehaviour
         yield return new WaitForSeconds(duration);
         texto.gameObject.SetActive(false);
     }
+
+    public void MostrarMensaje2(string whatObjeto)
+    {
+        StartCoroutine(MostrarElTexto2(whatObjeto));
+    }
+
+    public IEnumerator MostrarElTexto2(string whatObjeto)
+    {
+        texto.gameObject.SetActive(true);
+        texto.text = "Has recogido: " + whatObjeto;
+        yield return new WaitForSeconds(duration);
+        texto.gameObject.SetActive(false);
+    }
 }

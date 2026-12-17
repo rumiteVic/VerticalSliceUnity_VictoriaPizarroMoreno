@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using TMPro;
@@ -6,13 +5,13 @@ using TMPro;
 public class Story : MonoBehaviour
 {
     [Header("UI")]
-    [SerializeField] private GameObject dialoguePanel;
-    [SerializeField] private TMP_Text dialogueText;
-    [SerializeField] private GameObject botonF;
+    public GameObject dialoguePanel;
+    public TMP_Text dialogueText;
+    public GameObject botonF;
 
     [Header("Dialogue")]
     [SerializeField, TextArea(4, 6)]
-    private string[] dialogue;
+    public string[] dialogue;
 
     [Header("Activation")]
     [SerializeField] private bool iniciarAlComenzar = false;
@@ -44,27 +43,36 @@ public class Story : MonoBehaviour
         }
     }
 
+    private void Awake()
+    {
+        input = new InputSystem_Actions();
+        input.Player.Enable();
+        dialoguePanel.SetActive(false);
+        botonF.SetActive(false);
+    }
 
     void Start()
     {
-        dialoguePanel.SetActive(false);
-        botonF.SetActive(false);
-
-        input = new InputSystem_Actions();
-        input.Player.Enable();
-
         if (iniciarAlComenzar)
         {
+            dialoguePanel.SetActive(true);
             // El tutorial inicial empieza autom�ticamente,
             // pero solo la primera vez.
             StartDialogue();
-            if(move != null){
-                move.enabled = false;
+            if (dialogueStart)
+            {
+                if (move != null)
+                    move.nope = true;
+
+                if (mover != null)
+                    mover.nope = true;
             }
-            if(mover != null){
-                move.enabled = false;
+            else
+            {
+                dialoguePanel.SetActive(false);
+                botonF.SetActive(false);
             }
-        }
+        } 
     }
 
     void Update()
@@ -81,7 +89,7 @@ public class Story : MonoBehaviour
             return;
         }
 
-        // Avanzar di�logo
+        // Avanzar dialogo
         if (input.Player.Attack.WasPressedThisFrame())
         {
             if (typing)
@@ -158,19 +166,19 @@ public class Story : MonoBehaviour
         dialoguePanel.SetActive(false);
         typing = false;
         corrutinaTexto = null;
-
+        if (move != null)
+        {
+            move.nope = false;
+        }
+        if (mover != null)
+        {
+            mover.nope = false;
+        }
         if (playerNearby && !iniciarAlComenzar)
         {
             if (!activarUnaVez || !YaSeMostro())
             {
                 botonF.SetActive(true);
-            }
-            if(move != null)
-            {
-                move.enabled = true;
-            }
-            if(mover != null){
-                move.enabled = true;
             }
         }
     }

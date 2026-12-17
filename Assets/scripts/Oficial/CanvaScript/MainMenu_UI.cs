@@ -1,4 +1,5 @@
 using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
@@ -10,6 +11,7 @@ public class MainMenu_UI : MonoBehaviour
     public GameObject menuControles;
     public GameObject HUD;
     public GameObject libro;
+    public GameObject credits;
 
     //Inventario
     public GameObject menuMortero;
@@ -55,6 +57,7 @@ public class MainMenu_UI : MonoBehaviour
             HUD.SetActive(false);
             libro.SetActive(false);
             isHudAbierto = false;
+            Cursor.visible = true;
 
         }
         //Sino mostrar hud del game
@@ -128,6 +131,8 @@ public class MainMenu_UI : MonoBehaviour
         buttonClick.Play();
         menuOpciones.SetActive(false);
         menuPausa.SetActive(false);
+        Cursor.visible = true;
+        Time.timeScale = 1f;
         SceneManager.LoadScene("MainMenu");
     }
 
@@ -150,13 +155,14 @@ public class MainMenu_UI : MonoBehaviour
 
     public void GoToPauseMenu()
     {
-        buttonClick.Play();
         mainMenu.SetActive(false);
         menuOpciones.SetActive(false);
         menuPausa.SetActive(true);
         menuControles.SetActive(false);
         HUD.SetActive(false);
         libro.SetActive(false);
+        PauseJuego();
+        Cursor.visible = true;
         isHudAbierto = false;
     }
 
@@ -165,7 +171,12 @@ public class MainMenu_UI : MonoBehaviour
         buttonClick.Play();
         if (isMainMenu)
         {
-            GoToMainMenu();
+            mainMenu.SetActive(true);
+            menuOpciones.SetActive(false);
+            menuPausa.SetActive(false);
+            menuControles.SetActive(false);
+            HUD.SetActive(false);
+            libro.SetActive(false);
         }
         else
         {
@@ -209,6 +220,10 @@ public class MainMenu_UI : MonoBehaviour
         HUD.SetActive(true);
         isHudAbierto = true;
         libro.SetActive(false);
+        if(SceneManager.GetActiveScene().name == "Reino1")
+        {
+            Cursor.visible = false;
+        }
     }
 
     public void AbrirYCerrarLibro()
@@ -235,7 +250,10 @@ public class MainMenu_UI : MonoBehaviour
                 inventarioPocionJugadorAbierto ||
                 menuPocionAbierto ||
                 inventarioASecasAbierto;
-
+            if (SceneManager.GetActiveScene().name == "Reino1")
+            {
+                Cursor.visible = false;
+            }
             // Ocultamos los menús
             CerrarTodoInventario();
 
@@ -287,6 +305,10 @@ public class MainMenu_UI : MonoBehaviour
         HUD.SetActive(true);
         isHudAbierto = true;
         menuInventarioASecas.SetActive(false);
+        if (SceneManager.GetActiveScene().name == "Reino1")
+        {
+            Cursor.visible = false;
+        }
     }
 
     public void AbrirMortero()
@@ -366,6 +388,10 @@ public class MainMenu_UI : MonoBehaviour
         buttonClick.Play();
         CerrarTodoInventario();
         CerrarHud();
+        if (SceneManager.GetActiveScene().name == "Reino1")
+        {
+            Cursor.visible = true;
+        }
         menuInventarioASecas.SetActive(true);
     }
 
@@ -391,5 +417,18 @@ public class MainMenu_UI : MonoBehaviour
     public void OcultarI()
     {
         aiImage.SetActive(false);
+    }
+
+    public void OnSeeCredits()
+    {
+        buttonClick.Play();
+        mainMenu.SetActive(false);
+        credits.SetActive(true);
+    }
+    public void OnExitCredits()
+    {
+        buttonClick.Play();
+        credits.SetActive(false);
+        mainMenu.SetActive(true);
     }
 }
